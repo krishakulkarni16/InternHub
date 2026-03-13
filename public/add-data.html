@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternHub – Add Your Data</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--bg); padding: 2rem 1rem; }
+  .page-wrap { max-width: 900px; margin: 0 auto; }
+  .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+  .back-link:hover { color: var(--teal); }
+  .method-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .mtab { padding: 0.5rem 1.2rem; border: 2px solid var(--border); border-radius: 100px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: var(--transition); color: var(--slate); background: white; }
+  .mtab.active { border-color: var(--teal); background: var(--teal); color: white; }
+  .method-section { display: none; }
+  .method-section.active { display: block; }
+  .tip-box { background: var(--teal-light); border: 1px solid rgba(26,107,107,0.2); border-radius: var(--radius-md); padding: 1rem 1.2rem; font-size: 0.85rem; color: var(--teal); margin: 1rem 0; }
+  .tip-box i { margin-right: 0.4rem; }
+  .warning-box { background: rgba(232,160,32,0.08); border: 1px solid rgba(232,160,32,0.3); border-radius: var(--radius-md); padding: 1rem 1.2rem; font-size: 0.85rem; color: var(--amber-dark); margin: 1rem 0; }
+  .field-table { width: 100%; font-size: 0.84rem; border-collapse: collapse; }
+  .field-table th { background: #fafafa; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .field-table td { padding: 0.65rem 0.8rem; border-bottom: 1px solid #f0f0f0; }
+  .field-table tr:last-child td { border-bottom: none; }
+  .req { color: var(--danger); font-weight: 700; }
+  .opt { color: var(--muted); font-size: 0.75rem; }
+  .val-pill { display: inline-block; background: var(--bg); border-radius: 4px; padding: 0.1rem 0.4rem; font-size: 0.75rem; font-family: monospace; color: var(--teal); margin: 0 0.1rem; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <a href="dashboard.html" class="back-link"><i class="fa fa-arrow-left"></i> Back to Dashboard</a>
+
+  <div class="mb-4">
+    <h1 style="font-family:var(--font-head);font-weight:800;font-size:2rem;margin-bottom:0.3rem">Add Your Personal Internship Data</h1>
+    <p style="color:var(--muted)">Choose a method below to populate InternHub with your real data.</p>
+  </div>
+
+  <div class="method-tabs">
+    <button class="mtab active" onclick="switchMethod('ui')"><i class="fa fa-mouse-pointer me-1"></i> Via Dashboard UI</button>
+    <button class="mtab" onclick="switchMethod('sql')"><i class="fa fa-database me-1"></i> Via SQL (MySQL)</button>
+    <button class="mtab" onclick="switchMethod('api')"><i class="fa fa-code me-1"></i> Via API (REST)</button>
+    <button class="mtab" onclick="switchMethod('fields')"><i class="fa fa-table me-1"></i> All Field Reference</button>
+  </div>
+
+  <!-- ── METHOD 1: UI ── -->
+  <div class="method-section active" id="method-ui">
+    <div class="seed-card">
+      <h3 style="font-family:var(--font-head);font-weight:800;margin-bottom:1.5rem">Add Data Through the Dashboard</h3>
+
+      <div class="seed-step">
+        <div class="seed-num">1</div>
+        <div>
+          <h4>Register Student Accounts</h4>
+          <p>Go to <strong>http://localhost:3000</strong> → click <em>Register</em> tab → select <em>Student</em> role → fill in name, email, password, roll number, branch, and year → click Create Account.</p>
+          <p>Repeat for every student you want to add.</p>
+        </div>
+      </div>
+
+      <div class="seed-step">
+        <div class="seed-num">2</div>
+        <div>
+          <h4>Register Faculty Accounts</h4>
+          <p>Same registration page → select <em>Faculty</em> role → fill department and designation.</p>
+        </div>
+      </div>
+
+      <div class="seed-step">
+        <div class="seed-num">3</div>
+        <div>
+          <h4>Post Internships (Faculty Login)</h4>
+          <p>Login as faculty → go to <em>Internships</em> or <em>My Posted</em> → click <strong>Post Internship</strong> → fill in the form:</p>
+          <ul style="font-size:0.85rem;color:var(--slate);margin-top:0.5rem;padding-left:1.2rem">
+            <li>Company name, internship title</li>
+            <li>Paid / Unpaid, Mode (Online / Offline / Hybrid)</li>
+            <li>Duration, Stipend, Location, Deadline</li>
+            <li>Eligibility criteria and description</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="seed-step">
+        <div class="seed-num">4</div>
+        <div>
+          <h4>Apply for Internships (Student Login)</h4>
+          <p>Login as student → go to <em>Internships</em> → click any internship card → a modal appears → optionally upload the offer letter → click <strong>Submit Application</strong>.</p>
+        </div>
+      </div>
+
+      <div class="seed-step">
+        <div class="seed-num">5</div>
+        <div>
+          <h4>Update Application Status (Faculty / Admin)</h4>
+          <p>Login as faculty or admin → go to <em>All Applications</em> → click <strong>Status</strong> button on any row → change status to Selected / Rejected / Completed etc.</p>
+        </div>
+      </div>
+
+      <div class="tip-box"><i class="fa fa-lightbulb"></i><strong>Tip:</strong> Open multiple browser tabs — one for admin, one for faculty, one for student — to test all roles at once.</div>
+    </div>
+  </div>
+
+  <!-- ── METHOD 2: SQL ── -->
+  <div class="method-section" id="method-sql">
+    <div class="seed-card">
+      <h3 style="font-family:var(--font-head);font-weight:800;margin-bottom:0.5rem">Bulk Insert via MySQL</h3>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem">Open MySQL Workbench or CLI and run these queries. Edit values to match your college data.</p>
+
+      <div class="tip-box"><i class="fa fa-info-circle"></i> All passwords are hashed with bcrypt. The value shown is the hash for <strong>"password123"</strong>. Change it using: <code style="font-size:0.78rem">node -e "const b=require('bcryptjs');b.hash('yourpass',10).then(console.log)"</code></div>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Step 1 – Add Students</h5>
+        <div class="code-block"><span class="comment">-- Add users first (students)</span>
+<span class="keyword">INSERT INTO</span> users (name, email, password, role) <span class="keyword">VALUES</span>
+  (<span class="string">'Rahul Sharma'</span>,    <span class="string">'rahul@college.edu'</span>,   <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'student'</span>),
+  (<span class="string">'Priya Patil'</span>,     <span class="string">'priya@college.edu'</span>,    <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'student'</span>),
+  (<span class="string">'Aditya More'</span>,     <span class="string">'aditya@college.edu'</span>,   <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'student'</span>),
+  (<span class="string">'Sneha Kulkarni'</span>, <span class="string">'sneha@college.edu'</span>,   <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'student'</span>);
+
+<span class="comment">-- Then link to students table (user_id auto-increments from last insert)</span>
+<span class="comment">-- Replace 2,3,4,5 with the actual user_ids returned above</span>
+<span class="keyword">INSERT INTO</span> students (user_id, roll_number, branch, year) <span class="keyword">VALUES</span>
+  (2, <span class="string">'TE2023001'</span>, <span class="string">'Computer Engineering'</span>, <span class="string">'TE'</span>),
+  (3, <span class="string">'BE2022045'</span>, <span class="string">'Information Technology'</span>, <span class="string">'BE'</span>),
+  (4, <span class="string">'SE2024012'</span>, <span class="string">'Computer Engineering'</span>, <span class="string">'SE'</span>),
+  (5, <span class="string">'TE2023022'</span>, <span class="string">'Electronics'</span>, <span class="string">'TE'</span>);</div>
+      </div>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Step 2 – Add Faculty</h5>
+        <div class="code-block"><span class="keyword">INSERT INTO</span> users (name, email, password, role) <span class="keyword">VALUES</span>
+  (<span class="string">'Prof. Anjali Desai'</span>, <span class="string">'anjali@college.edu'</span>, <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'faculty'</span>),
+  (<span class="string">'Prof. Sunil Joshi'</span>,  <span class="string">'sunil@college.edu'</span>,  <span class="string">'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="string">'faculty'</span>);
+
+<span class="keyword">INSERT INTO</span> faculty (user_id, department, designation) <span class="keyword">VALUES</span>
+  (6, <span class="string">'Computer Engineering'</span>, <span class="string">'Assistant Professor'</span>),
+  (7, <span class="string">'Information Technology'</span>, <span class="string">'Associate Professor'</span>);</div>
+      </div>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Step 3 – Add Internships</h5>
+        <div class="code-block"><span class="comment">-- faculty_id 1 and 2 correspond to the faculty inserted above</span>
+<span class="keyword">INSERT INTO</span> internships
+  (faculty_id, company_name, title, eligibility, duration, paid_status, mode, description, stipend, location, deadline)
+<span class="keyword">VALUES</span>
+  (1, <span class="string">'TCS'</span>, <span class="string">'Web Developer Intern'</span>, <span class="string">'TE/BE students, CGPA 7+'</span>, <span class="string">'2 months'</span>, <span class="string">'paid'</span>, <span class="string">'offline'</span>,
+   <span class="string">'Work on real client projects using HTML, CSS, JS and Node.js'</span>, <span class="string">'₹8,000/month'</span>, <span class="string">'Pune'</span>, <span class="string">'2025-05-30'</span>),
+
+  (1, <span class="string">'Infosys'</span>, <span class="string">'Python Backend Intern'</span>, <span class="string">'BE students only'</span>, <span class="string">'3 months'</span>, <span class="string">'paid'</span>, <span class="string">'online'</span>,
+   <span class="string">'Django REST APIs, database design and cloud deployment'</span>, <span class="string">'₹12,000/month'</span>, <span class="string">'Remote'</span>, <span class="string">'2025-06-15'</span>),
+
+  (2, <span class="string">'Wipro'</span>, <span class="string">'UI/UX Design Intern'</span>, <span class="string">'SE/TE/BE all branches'</span>, <span class="string">'1 month'</span>, <span class="string">'unpaid'</span>, <span class="string">'online'</span>,
+   <span class="string">'Figma designs, user research, wireframing'</span>, <span class="string">'Certificate only'</span>, <span class="string">'Remote'</span>, <span class="string">'2025-04-30'</span>),
+
+  (2, <span class="string">'Persistent Systems'</span>, <span class="string">'Data Analyst Intern'</span>, <span class="string">'TE/BE CS or IT'</span>, <span class="string">'2 months'</span>, <span class="string">'paid'</span>, <span class="string">'hybrid'</span>,
+   <span class="string">'Excel, SQL, Power BI for business intelligence dashboards'</span>, <span class="string">'₹6,000/month'</span>, <span class="string">'Nagpur'</span>, <span class="string">'2025-05-15'</span>);</div>
+      </div>
+
+      <div class="mb-0">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Step 4 – Add Applications</h5>
+        <div class="code-block"><span class="comment">-- student_id and internship_id from above inserts</span>
+<span class="keyword">INSERT INTO</span> applications (student_id, internship_id, status) <span class="keyword">VALUES</span>
+  (1, 1, <span class="string">'completed'</span>),
+  (1, 2, <span class="string">'selected'</span>),
+  (2, 1, <span class="string">'applied'</span>),
+  (2, 3, <span class="string">'completed'</span>),
+  (3, 2, <span class="string">'rejected'</span>),
+  (4, 4, <span class="string">'selected'</span>);</div>
+      </div>
+
+      <div class="warning-box mt-3"><i class="fa fa-triangle-exclamation me-1"></i><strong>Note:</strong> The default password hash shown is for <strong>"password"</strong>. After inserting, all accounts can login with <code>password</code>. Ask students/faculty to change their password after first login.</div>
+    </div>
+  </div>
+
+  <!-- ── METHOD 3: API ── -->
+  <div class="method-section" id="method-api">
+    <div class="seed-card">
+      <h3 style="font-family:var(--font-head);font-weight:800;margin-bottom:0.5rem">Add Data via REST API</h3>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem">Use Postman, Insomnia, or <code>curl</code> to call the API directly.</p>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">1 – Register a Student</h5>
+        <div class="code-block"><span class="keyword">POST</span> http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  <span class="string">"name"</span>:        <span class="string">"Rahul Sharma"</span>,
+  <span class="string">"email"</span>:       <span class="string">"rahul@college.edu"</span>,
+  <span class="string">"password"</span>:    <span class="string">"mypassword"</span>,
+  <span class="string">"role"</span>:        <span class="string">"student"</span>,
+  <span class="string">"roll_number"</span>: <span class="string">"TE2023001"</span>,
+  <span class="string">"branch"</span>:      <span class="string">"Computer Engineering"</span>,
+  <span class="string">"year"</span>:        <span class="string">"TE"</span>,
+  <span class="string">"phone"</span>:       <span class="string">"9876543210"</span>
+}</div>
+      </div>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">2 – Login and Get Token</h5>
+        <div class="code-block"><span class="keyword">POST</span> http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  <span class="string">"email"</span>:    <span class="string">"anjali@college.edu"</span>,
+  <span class="string">"password"</span>: <span class="string">"mypassword"</span>
+}
+
+<span class="comment">// Response:</span>
+{
+  <span class="string">"success"</span>: true,
+  <span class="string">"token"</span>: <span class="string">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
+  <span class="string">"user"</span>: { <span class="string">"name"</span>: <span class="string">"Prof. Anjali Desai"</span>, <span class="string">"role"</span>: <span class="string">"faculty"</span>, ... }
+}</div>
+      </div>
+
+      <div class="mb-4">
+        <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">3 – Post an Internship (Faculty Token Required)</h5>
+        <div class="code-block"><span class="keyword">POST</span> http://localhost:3000/api/internships
+Authorization: Bearer &lt;token_from_step_2&gt;
+Content-Type: application/json
+
+{
+  <span class="string">"company_name"</span>: <span class="string">"TCS"</span>,
+  <span class="string">"title"</span>:        <span class="string">"Web Developer Intern"</span>,
+  <span class="string">"eligibility"</span>:  <span class="string">"TE/BE students, CGPA 7+"</span>,
+  <span class="string">"duration"</span>:     <span class="string">"2 months"</span>,
+  <span class="string">"paid_status"</span>:  <span class="string">"paid"</span>,
+  <span class="string">"mode"</span>:         <span class="string">"offline"</span>,
+  <span class="string">"stipend"</span>:      <span class="string">"₹8,000/month"</span>,
+  <span class="string">"location"</span>:     <span class="string">"Pune"</span>,
+  <span class="string">"deadline"</span>:     <span class="string">"2025-05-30"</span>,
+  <span class="string">"description"</span>:  <span class="string">"Build client-facing apps using HTML, CSS, Node.js"</span>
+}</div>
+      </div>
+
+      <div class="tip-box"><i class="fa fa-lightbulb"></i><strong>Postman tip:</strong> Save your token in a Postman Environment variable called <code>TOKEN</code>. Then set the Authorization header as <code>Bearer {{TOKEN}}</code> on all protected requests.</div>
+    </div>
+  </div>
+
+  <!-- ── METHOD 4: FIELDS ── -->
+  <div class="method-section" id="method-fields">
+    <div class="seed-card">
+      <h3 style="font-family:var(--font-head);font-weight:800;margin-bottom:1.5rem">Complete Field Reference</h3>
+
+      <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Student Registration Fields</h5>
+      <div style="overflow-x:auto;margin-bottom:2rem">
+        <table class="field-table">
+          <thead><tr><th>Field</th><th>Required</th><th>Type</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>name</code></td><td><span class="req">Yes</span></td><td>Text</td><td>Rahul Sharma</td></tr>
+            <tr><td><code>email</code></td><td><span class="req">Yes</span></td><td>Email</td><td>rahul@college.edu</td></tr>
+            <tr><td><code>password</code></td><td><span class="req">Yes</span></td><td>Text (min 6)</td><td>pass@123</td></tr>
+            <tr><td><code>roll_number</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>TE2023001</td></tr>
+            <tr><td><code>branch</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>Computer Engineering</td></tr>
+            <tr><td><code>year</code></td><td><span class="req">Yes</span></td><td>Enum</td><td><span class="val-pill">SE</span><span class="val-pill">TE</span><span class="val-pill">BE</span></td></tr>
+            <tr><td><code>phone</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>9876543210</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Internship Fields</h5>
+      <div style="overflow-x:auto;margin-bottom:2rem">
+        <table class="field-table">
+          <thead><tr><th>Field</th><th>Required</th><th>Type</th><th>Example / Allowed Values</th></tr></thead>
+          <tbody>
+            <tr><td><code>company_name</code></td><td><span class="req">Yes</span></td><td>Text</td><td>TCS, Infosys, Wipro…</td></tr>
+            <tr><td><code>title</code></td><td><span class="req">Yes</span></td><td>Text</td><td>Web Developer Intern</td></tr>
+            <tr><td><code>paid_status</code></td><td><span class="req">Yes</span></td><td>Enum</td><td><span class="val-pill">paid</span><span class="val-pill">unpaid</span></td></tr>
+            <tr><td><code>mode</code></td><td><span class="req">Yes</span></td><td>Enum</td><td><span class="val-pill">online</span><span class="val-pill">offline</span><span class="val-pill">hybrid</span></td></tr>
+            <tr><td><code>duration</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>2 months, 6 weeks…</td></tr>
+            <tr><td><code>eligibility</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>TE/BE, CGPA 7+</td></tr>
+            <tr><td><code>stipend</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>₹10,000/month</td></tr>
+            <tr><td><code>location</code></td><td><span class="opt">Optional</span></td><td>Text</td><td>Pune / Remote</td></tr>
+            <tr><td><code>deadline</code></td><td><span class="opt">Optional</span></td><td>Date</td><td>2025-06-30</td></tr>
+            <tr><td><code>description</code></td><td><span class="opt">Optional</span></td><td>Long text</td><td>Role details…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5 style="font-family:var(--font-head);font-weight:700;margin-bottom:0.7rem">Application Status Values</h5>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span class="status-badge status-applied">applied</span>
+        <span class="status-badge status-selected">selected</span>
+        <span class="status-badge status-rejected">rejected</span>
+        <span class="status-badge status-completed">completed</span>
+        <span class="status-badge status-not_completed">not_completed</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function switchMethod(m) {
+  document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.method-section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('method-' + m).classList.add('active');
+}
+</script>
+</body>
+</html>

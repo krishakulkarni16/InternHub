@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternHub – Dashboard</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+  --ink: #0d0d0d; --cream: #f5f0e8; --amber: #e8a020; --amber-dark: #c47d0a;
+  --teal: #1a6b6b; --teal-light: #d0eaea; --teal-mid: #2a8a8a;
+  --slate: #3a4a5a; --muted: #8a9aaa; --bg: #f0f4f8;
+  --sidebar-w: 260px; --border: #e2e8f0;
+  --success: #2d7a4f; --warning: #b85c00; --danger: #c0392b;
+  --card: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); margin: 0; min-height: 100vh; display: flex; }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w); background: var(--ink); min-height: 100vh;
+  display: flex; flex-direction: column; position: fixed; left: 0; top: 0; z-index: 100;
+  transition: transform 0.3s;
+}
+.sidebar-brand {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand h1 {
+  font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+  color: white; margin: 0; letter-spacing: -0.02em;
+}
+.sidebar-brand h1 span { color: var(--amber); }
+.sidebar-brand p { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin: 0.2rem 0 0; text-transform: uppercase; letter-spacing: 0.08em; }
+.sidebar-user { padding: 1rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.user-avatar {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--teal); display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; color: white; font-size: 0.9rem;
+}
+.user-info .name { font-size: 0.88rem; font-weight: 600; color: white; line-height: 1.2; }
+.user-info .role-badge {
+  display: inline-block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem; border-radius: 100px; font-weight: 600;
+}
+.role-badge.student { background: rgba(26,107,107,0.3); color: #7ecaca; }
+.role-badge.faculty { background: rgba(232,160,32,0.25); color: #f0c060; }
+.role-badge.admin { background: rgba(192,57,43,0.25); color: #e8887a; }
+.nav-section { padding: 1rem 0; flex: 1; overflow-y: auto; }
+.nav-label { font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.25); padding: 0.5rem 1.5rem; margin-top: 0.5rem; }
+.nav-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.65rem 1.5rem; cursor: pointer;
+  color: rgba(255,255,255,0.55); font-size: 0.875rem; font-weight: 400;
+  transition: all 0.15s; text-decoration: none; border-left: 3px solid transparent;
+}
+.nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
+.nav-item.active { color: white; background: rgba(26,107,107,0.2); border-left-color: var(--teal-mid); }
+.nav-item i { width: 18px; text-align: center; font-size: 0.9rem; }
+.nav-bottom { padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* MAIN */
+.main-content { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+.topbar {
+  background: white; border-bottom: 1px solid var(--border);
+  padding: 0.9rem 2rem; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+.topbar-actions { display: flex; align-items: center; gap: 0.75rem; }
+.btn-topbar {
+  background: none; border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 0.4rem 0.9rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+  color: var(--slate); display: flex; align-items: center; gap: 0.4rem; transition: all 0.15s;
+}
+.btn-topbar:hover { border-color: var(--teal); color: var(--teal); }
+.btn-ims { border: none; border-radius: 8px; padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.4rem; }
+.btn-teal { background: var(--teal); color: white; }
+.btn-teal:hover { background: #145555; transform: translateY(-1px); }
+.btn-amber { background: var(--amber); color: white; }
+.btn-amber:hover { background: var(--amber-dark); }
+.btn-danger-ims { background: var(--danger); color: white; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--slate); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+.btn-sm-ims { padding: 0.3rem 0.7rem; font-size: 0.78rem; }
+
+.page-content { padding: 2rem; flex: 1; }
+
+/* CARDS */
+.stat-card {
+  background: white; border-radius: 14px; padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border); transition: transform 0.2s;
+  position: relative; overflow: hidden;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.stat-card.teal::before { background: var(--teal); }
+.stat-card.amber::before { background: var(--amber); }
+.stat-card.success::before { background: var(--success); }
+.stat-card.danger::before { background: var(--danger); }
+.stat-card .icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 1rem; }
+.stat-card.teal .icon { background: var(--teal-light); color: var(--teal); }
+.stat-card.amber .icon { background: rgba(232,160,32,0.12); color: var(--amber-dark); }
+.stat-card.success .icon { background: rgba(45,122,79,0.1); color: var(--success); }
+.stat-card.danger .icon { background: rgba(192,57,43,0.1); color: var(--danger); }
+.stat-card .num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); line-height: 1; }
+.stat-card .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* DATA CARDS / TABLES */
+.data-card { background: white; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; }
+.data-card-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.data-card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.data-table th { padding: 0.75rem 1rem; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--border); background: #fafafa; font-weight: 600; }
+.data-table td { padding: 0.85rem 1rem; border-bottom: 1px solid #f0f0f0; color: var(--slate); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: #fafeff; }
+
+/* STATUS BADGES */
+.status-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 100px; font-size: 0.72rem; font-weight: 600; text-transform: capitalize; }
+.status-applied { background: rgba(26,107,107,0.1); color: var(--teal); }
+.status-selected { background: rgba(45,122,79,0.1); color: var(--success); }
+.status-rejected { background: rgba(192,57,43,0.1); color: var(--danger); }
+.status-completed { background: rgba(232,160,32,0.12); color: var(--amber-dark); }
+.status-not_completed { background: rgba(58,74,90,0.1); color: var(--slate); }
+.badge-paid { background: rgba(45,122,79,0.1); color: var(--success); border-radius: 100px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600; }
+.badge-unpaid { background: rgba(58,74,90,0.08); color: var(--muted); border-radius: 100px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600; }
+.badge-online { background: rgba(26,107,107,0.08); color: var(--teal); border-radius: 100px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600; }
+.badge-offline { background: rgba(232,160,32,0.12); color: var(--amber-dark); border-radius: 100px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600; }
+
+/* INTERNSHIP CARDS (grid view) */
+.intern-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.intern-card {
+  background: white; border-radius: 14px; border: 1px solid var(--border);
+  padding: 1.4rem; transition: all 0.2s; cursor: pointer; position: relative; overflow: hidden;
+}
+.intern-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.07); border-color: var(--teal-light); }
+.intern-card::after { content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0; border-top: 50px solid; border-left: 50px solid transparent; border-top-color: var(--teal-light); opacity: 0; transition: opacity 0.2s; }
+.intern-card:hover::after { opacity: 1; }
+.company-logo { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--teal-light), #a0d4d4); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--teal); margin-bottom: 0.9rem; }
+.intern-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 0.2rem; }
+.intern-company { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.8rem; }
+.intern-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.intern-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.intern-faculty { font-size: 0.75rem; color: var(--muted); }
+.applications-count { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem; }
+
+/* MODAL */
+.modal-content { border-radius: 16px; border: 1px solid var(--border); }
+.modal-header { border-bottom: 1px solid var(--border); padding: 1.2rem 1.5rem; }
+.modal-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+.modal-body { padding: 1.5rem; }
+.modal-footer { border-top: 1px solid var(--border); padding: 1rem 1.5rem; }
+.form-label-m { font-size: 0.82rem; font-weight: 500; color: var(--slate); margin-bottom: 0.35rem; }
+.form-control-m, .form-select-m {
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 0.6rem 0.85rem; font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem; color: var(--ink); width: 100%;
+  transition: border-color 0.15s;
+}
+.form-control-m:focus, .form-select-m:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,107,107,0.08); }
+
+/* FILTERS */
+.filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+.filter-select { border: 1.5px solid var(--border); border-radius: 8px; padding: 0.45rem 0.8rem; font-size: 0.82rem; color: var(--slate); background: white; cursor: pointer; }
+.search-input { border: 1.5px solid var(--border); border-radius: 8px; padding: 0.45rem 0.85rem 0.45rem 2.2rem; font-size: 0.82rem; color: var(--ink); background: white; width: 220px; }
+.search-wrap { position: relative; }
+.search-wrap i { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* EMPTY STATE */
+.empty-state { text-align: center; padding: 3rem 2rem; color: var(--muted); }
+.empty-state i { font-size: 2.5rem; display: block; margin-bottom: 1rem; opacity: 0.3; }
+.empty-state p { font-size: 0.9rem; }
+
+/* REPORT PAGE */
+.report-filter-card { background: white; border-radius: 14px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.5rem; }
+
+/* TOAST */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem; }
+.toast-msg { background: var(--ink); color: white; padding: 0.8rem 1.2rem; border-radius: 10px; font-size: 0.85rem; min-width: 200px; box-shadow: 0 8px 24px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 0.6rem; animation: slideUp 0.3s ease; }
+.toast-msg.success { background: var(--success); }
+.toast-msg.error { background: var(--danger); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* LOADING */
+.spinner-wrap { text-align: center; padding: 3rem; color: var(--muted); }
+.spinner-border-sm-ims { width: 1.5rem; height: 1.5rem; border-width: 0.18rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .mobile-toggle { display: flex !important; }
+  .intern-grid { grid-template-columns: 1fr; }
+}
+.mobile-toggle { display: none; background: none; border: none; font-size: 1.2rem; color: var(--ink); cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h1>Intern<span>Hub</span></h1>
+    <p>Management System</p>
+  </div>
+  <div class="sidebar-user">
+    <div class="d-flex align-items-center gap-2">
+      <div class="user-avatar" id="userAvatar">?</div>
+      <div class="user-info">
+        <div class="name" id="userName">Loading...</div>
+        <span class="role-badge" id="userRoleBadge">-</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-section" id="navSection"></div>
+  <div class="nav-bottom">
+    <a class="nav-item" href="#" onclick="logout()">
+      <i class="fa fa-right-from-bracket"></i> Sign Out
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-content">
+  <header class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="mobile-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-topbar" onclick="refreshCurrentPage()"><i class="fa fa-rotate-right"></i> Refresh</button>
+      <div style="font-size:0.78rem; color:var(--muted)" id="topbarDate"></div>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <div class="row g-3 mb-3" id="statsRow">
+        <div class="col-12 text-center py-4"><div class="spinner-border text-secondary spinner-border-sm-ims" role="status"></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="data-card">
+            <div class="data-card-header">
+              <span class="data-card-title">Recent Applications</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table" id="recentAppTable">
+                <thead><tr><th>Student</th><th>Company</th><th>Role</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="recentAppBody"><tr><td colspan="5" class="text-center py-3 text-muted">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="data-card">
+            <div class="data-card-header"><span class="data-card-title">Quick Actions</span></div>
+            <div class="p-3 d-flex flex-column gap-2" id="quickActions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERNSHIPS PAGE -->
+    <div class="page" id="page-internships">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;">Available Internships</h2>
+        <button class="btn-ims btn-teal" id="addInternBtn" style="display:none" onclick="openAddInternship()">
+          <i class="fa fa-plus"></i> Post Internship
+        </button>
+      </div>
+      <div class="filter-bar">
+        <div class="search-wrap"><i class="fa fa-search"></i><input type="text" class="search-input" id="internSearch" placeholder="Search internships..." oninput="filterInternships()"></div>
+        <select class="filter-select" id="fPaid" onchange="filterInternships()"><option value="">All Types</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select>
+        <select class="filter-select" id="fMode" onchange="filterInternships()"><option value="">All Modes</option><option value="online">Online</option><option value="offline">Offline</option><option value="hybrid">Hybrid</option></select>
+        <button class="btn-ims btn-outline btn-sm-ims" onclick="resetFilters()">Clear</button>
+      </div>
+      <div class="intern-grid" id="internGrid">
+        <div class="col-12 text-center py-4"><div class="spinner-border text-secondary spinner-border-sm-ims" role="status"></div></div>
+      </div>
+    </div>
+
+    <!-- MY APPLICATIONS PAGE (Student) -->
+    <div class="page" id="page-my-applications">
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;">My Applications</h2>
+      <div class="data-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Company</th><th>Role</th><th>Mode</th><th>Type</th><th>Status</th><th>Applied</th><th>Actions</th></tr></thead>
+            <tbody id="myAppBody"><tr><td colspan="7" class="text-center py-3"><div class="spinner-border spinner-border-sm text-secondary" role="status"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL APPLICATIONS PAGE (Faculty/Admin) -->
+    <div class="page" id="page-all-applications">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;">All Applications</h2>
+      </div>
+      <div class="filter-bar">
+        <select class="filter-select" id="aStatus" onchange="loadAllApplications()"><option value="">All Status</option><option value="applied">Applied</option><option value="selected">Selected</option><option value="rejected">Rejected</option><option value="completed">Completed</option><option value="not_completed">Not Completed</option></select>
+        <select class="filter-select" id="aYear" onchange="loadAllApplications()"><option value="">All Years</option><option value="SE">SE</option><option value="TE">TE</option><option value="BE">BE</option></select>
+      </div>
+      <div class="data-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Student</th><th>Roll No</th><th>Year</th><th>Company</th><th>Role</th><th>Status</th><th>Offer Letter</th><th>Actions</th></tr></thead>
+            <tbody id="allAppBody"><tr><td colspan="8" class="text-center py-3"><div class="spinner-border spinner-border-sm text-secondary" role="status"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY INTERNSHIPS (Faculty) -->
+    <div class="page" id="page-my-internships">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;">My Posted Internships</h2>
+        <button class="btn-ims btn-teal" onclick="openAddInternship()"><i class="fa fa-plus"></i> Post New</button>
+      </div>
+      <div class="data-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Company</th><th>Role</th><th>Type</th><th>Mode</th><th>Duration</th><th>Applications</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="myInternBody"><tr><td colspan="8" class="text-center py-3"><div class="spinner-border spinner-border-sm text-secondary" role="status"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENTS PAGE (Admin) -->
+    <div class="page" id="page-students">
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;">Student Management</h2>
+      <div class="data-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Roll No</th><th>Branch</th><th>Year</th><th>Registered</th><th>Actions</th></tr></thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACULTY PAGE (Admin) -->
+    <div class="page" id="page-faculty">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin:0;">Faculty Management</h2>
+        <button class="btn-ims btn-teal" onclick="openAddFacultyModal()"><i class="fa fa-plus me-1"></i> Add Faculty</button>
+      </div>
+      <div class="data-card">
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Registered</th><th>Actions</th></tr></thead>
+            <tbody id="facultyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS PAGE -->
+    <div class="page" id="page-reports">
+      <style>
+        /* ── Report Module Styles ── */
+        .rpt-filter-card {
+          background: var(--card);
+          border-radius: var(--radius-lg);
+          padding: 1.5rem;
+          margin-bottom: 1.5rem;
+          box-shadow: var(--shadow-sm);
+          border: 1px solid var(--border);
+        }
+        .rpt-filter-card h3 {
+          font-family: 'Syne', sans-serif;
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: var(--teal);
+          margin-bottom: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        .rpt-filter-grid {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 0.8rem;
+        }
+        @media (max-width: 900px) {
+          .rpt-filter-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 600px) {
+          .rpt-filter-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .rpt-filter-grid .filter-action-col {
+          display: flex;
+          align-items: flex-end;
+          gap: 0.5rem;
+        }
+        .rpt-label {
+          font-size: 0.72rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--muted);
+          margin-bottom: 0.3rem;
+          display: block;
+        }
+        .rpt-select, .rpt-input {
+          width: 100%;
+          padding: 0.45rem 0.75rem;
+          border: 1.5px solid var(--border);
+          border-radius: var(--radius-sm);
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.85rem;
+          background: var(--bg);
+          color: var(--ink);
+          transition: var(--transition);
+        }
+        .rpt-select:focus, .rpt-input:focus {
+          outline: none;
+          border-color: var(--teal);
+          background: white;
+        }
+        .rpt-stat-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 0.8rem;
+          margin-bottom: 1.5rem;
+        }
+        .rpt-stat {
+          background: var(--card);
+          border-radius: var(--radius-md);
+          padding: 1rem 1.2rem;
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow-sm);
+          text-align: center;
+        }
+        .rpt-stat .val {
+          font-family: 'Syne', sans-serif;
+          font-size: 2rem;
+          font-weight: 800;
+          color: var(--teal);
+          line-height: 1;
+        }
+        .rpt-stat .lbl {
+          font-size: 0.72rem;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--muted);
+          margin-top: 0.3rem;
+        }
+        .charts-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+          gap: 1.2rem;
+          margin-bottom: 1.5rem;
+        }
+        .chart-card {
+          background: var(--card);
+          border-radius: var(--radius-lg);
+          padding: 1.2rem;
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow-sm);
+        }
+        .chart-card h4 {
+          font-family: 'Syne', sans-serif;
+          font-size: 0.88rem;
+          font-weight: 700;
+          color: var(--slate);
+          margin-bottom: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+        .chart-card canvas { max-height: 240px; }
+        .rpt-export-bar {
+          display: flex;
+          gap: 0.6rem;
+          flex-wrap: wrap;
+          margin-bottom: 1rem;
+          justify-content: flex-end;
+        }
+        .rpt-tbl-wrap { overflow-x: auto; }
+        .rpt-tbl {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.82rem;
+        }
+        .rpt-tbl thead th {
+          background: var(--teal);
+          color: white;
+          padding: 0.6rem 0.8rem;
+          text-align: left;
+          font-weight: 600;
+          font-size: 0.75rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          white-space: nowrap;
+        }
+        .rpt-tbl tbody tr:nth-child(even) { background: var(--bg); }
+        .rpt-tbl tbody tr:hover { background: var(--teal-light); }
+        .rpt-tbl tbody td {
+          padding: 0.55rem 0.8rem;
+          border-bottom: 1px solid var(--border);
+          color: var(--ink);
+          white-space: nowrap;
+        }
+        .rpt-tbl .file-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.3rem;
+          padding: 0.25rem 0.6rem;
+          border-radius: 6px;
+          background: var(--teal-light);
+          color: var(--teal);
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: var(--transition);
+        }
+        .rpt-tbl .file-link:hover { background: var(--teal); color: white; }
+        .badge-status {
+          display: inline-block;
+          padding: 0.2rem 0.55rem;
+          border-radius: 100px;
+          font-size: 0.72rem;
+          font-weight: 600;
+          text-transform: capitalize;
+        }
+        .badge-applied    { background:#e8f4fd; color:#1a6b6b; }
+        .badge-selected   { background:#d4edda; color:#2d7a4f; }
+        .badge-rejected   { background:#f8d7da; color:#c0392b; }
+        .badge-completed  { background:#d1ecf1; color:#0c5460; }
+        .badge-not_completed { background:#fff3cd; color:#856404; }
+        .badge-online  { background:#d0eaea; color:#1a6b6b; }
+        .badge-offline { background:#e2e3e5; color:#3a4a5a; }
+        .badge-hybrid  { background:#fef3cd; color:#856404; }
+        .badge-paid    { background:#d4edda; color:#2d7a4f; }
+        .badge-unpaid  { background:#f8d7da; color:#c0392b; }
+        #rpt-loading {
+          display: none;
+          text-align: center;
+          padding: 2rem;
+          color: var(--muted);
+          font-size: 0.9rem;
+        }
+        #rpt-empty {
+          display: block;
+          text-align: center;
+          padding: 3rem;
+          color: var(--muted);
+        }
+        #rpt-empty i { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; opacity: 0.3; }
+      </style>
+
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;">
+        <i class="fa fa-chart-pie" style="color:var(--teal)"></i> Internship Reports &amp; Analytics
+      </h2>
+
+      <!-- FILTER SECTION -->
+      <div class="rpt-filter-card">
+        <h3><i class="fa fa-filter"></i> Report Filters</h3>
+        <div class="rpt-filter-grid">
+          <div>
+            <label class="rpt-label">Company</label>
+            <select class="rpt-select" id="rptCompany">
+              <option value="">All Companies</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Domain / Role</label>
+            <select class="rpt-select" id="rptDomain">
+              <option value="">All Domains</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Duration</label>
+            <select class="rpt-select" id="rptDuration">
+              <option value="">Any Duration</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Status</label>
+            <select class="rpt-select" id="rptStatus">
+              <option value="">All Statuses</option>
+              <option value="applied">Applied</option>
+              <option value="selected">Selected</option>
+              <option value="rejected">Rejected</option>
+              <option value="completed">Completed</option>
+              <option value="not_completed">Not Completed</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Paid / Unpaid</label>
+            <select class="rpt-select" id="rptPaid">
+              <option value="">All</option>
+              <option value="paid">Paid</option>
+              <option value="unpaid">Unpaid</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Mode</label>
+            <select class="rpt-select" id="rptMode">
+              <option value="">All Modes</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Year</label>
+            <select class="rpt-select" id="rptYear">
+              <option value="">All Years</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Division</label>
+            <select class="rpt-select" id="rptDivision">
+              <option value="">All Divisions</option>
+            </select>
+          </div>
+          <div>
+            <label class="rpt-label">Class / Year</label>
+            <select class="rpt-select" id="rptClass">
+              <option value="">All Classes</option>
+            </select>
+          </div>
+          <div class="filter-action-col">
+            <div style="flex:1">
+              <button class="btn-ims btn-teal w-100" onclick="runReport()" id="rptApplyBtn">
+                <i class="fa fa-magnifying-glass-chart me-1"></i> Apply Filters
+              </button>
+            </div>
+            <button class="btn-ims btn-outline" onclick="resetFilters()" title="Reset">
+              <i class="fa fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING -->
+      <div id="rpt-loading"><i class="fa fa-spinner fa-spin me-2"></i> Generating report...</div>
+
+      <!-- SUMMARY STATS -->
+      <div id="rptStats" style="display:none">
+        <div class="rpt-stat-grid" id="rptStatGrid"></div>
+
+        <!-- CHARTS -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4><i class="fa fa-circle-half-stroke" style="color:var(--teal)"></i> Mode Distribution</h4>
+            <canvas id="chartMode"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4><i class="fa fa-coins" style="color:var(--amber)"></i> Paid vs Unpaid</h4>
+            <canvas id="chartPaid"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4><i class="fa fa-calendar-days" style="color:var(--teal)"></i> Internships by Year</h4>
+            <canvas id="chartYear"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4><i class="fa fa-clock" style="color:var(--amber)"></i> Internships by Duration</h4>
+            <canvas id="chartDuration"></canvas>
+          </div>
+        </div>
+
+        <!-- EXPORT BUTTONS -->
+        <div class="rpt-export-bar">
+          <button class="btn-ims btn-outline btn-sm-ims" onclick="exportReportCSV()">
+            <i class="fa fa-file-csv me-1"></i> Export CSV
+          </button>
+          <button class="btn-ims btn-outline btn-sm-ims" onclick="exportReportExcel()">
+            <i class="fa fa-file-excel me-1"></i> Export Excel
+          </button>
+          <button class="btn-ims btn-teal btn-sm-ims" onclick="exportReportPDF()">
+            <i class="fa fa-file-pdf me-1"></i> Export PDF
+          </button>
+        </div>
+
+        <!-- REPORT TABLE -->
+        <div class="data-card">
+          <div class="data-card-header">
+            <span class="data-card-title" id="rptTableTitle">Report Results</span>
+          </div>
+          <div class="rpt-tbl-wrap">
+            <table class="rpt-tbl" id="rptTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Division/Branch</th>
+                  <th>Student Name</th>
+                  <th>Class/Year</th>
+                  <th>Faculty Mentor</th>
+                  <th>Company</th>
+                  <th>Company Mentor</th>
+                  <th>Domain / Role</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Duration</th>
+                  <th>Offer Letter</th>
+                  <th>Mode</th>
+                  <th>Paid</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rptBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="rpt-empty">
+        <i class="fa fa-spinner fa-spin" id="rpt-empty-icon"></i>
+        <p id="rpt-empty-msg">Loading report data…</p>
+      </div>
+    </div>
+
+    <!-- CHANGE PASSWORD PAGE -->
+    <div class="page" id="page-password">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="data-card p-4">
+            <h2 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">Change Password</h2>
+            <div class="mb-3">
+              <label class="form-label-m">Current Password</label>
+              <input type="password" id="curPass" class="form-control-m">
+            </div>
+            <div class="mb-3">
+              <label class="form-label-m">New Password</label>
+              <input type="password" id="newPass" class="form-control-m">
+            </div>
+            <div class="mb-4">
+              <label class="form-label-m">Confirm New Password</label>
+              <input type="password" id="conPass" class="form-control-m">
+            </div>
+            <button class="btn-ims btn-teal w-100" onclick="changePassword()">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERNSHIP MODAL -->
+<div class="modal fade" id="internshipModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="internModalTitle">Post Internship</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editInternId">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label-m">Company Name *</label><input type="text" id="iCompany" class="form-control-m" placeholder="e.g. TechCorp Solutions"></div>
+          <div class="col-md-6"><label class="form-label-m">Internship Title *</label><input type="text" id="iTitle" class="form-control-m" placeholder="e.g. Frontend Developer Intern"></div>
+          <div class="col-md-4">
+            <label class="form-label-m">Paid / Unpaid *</label>
+            <select id="iPaid" class="form-select-m"><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label-m">Mode *</label>
+            <select id="iMode" class="form-select-m"><option value="online">Online</option><option value="offline">Offline</option><option value="hybrid">Hybrid</option></select>
+          </div>
+          <div class="col-md-4"><label class="form-label-m">Duration</label><input type="text" id="iDuration" class="form-control-m" placeholder="e.g. 2 months"></div>
+          <div class="col-md-6"><label class="form-label-m">Stipend</label><input type="text" id="iStipend" class="form-control-m" placeholder="e.g. ₹10,000/month"></div>
+          <div class="col-md-6"><label class="form-label-m">Location</label><input type="text" id="iLocation" class="form-control-m" placeholder="City / Remote"></div>
+          <div class="col-md-6"><label class="form-label-m">Application Deadline</label><input type="date" id="iDeadline" class="form-control-m"></div>
+          <div class="col-12"><label class="form-label-m">Eligibility Criteria</label><textarea id="iEligibility" class="form-control-m" rows="2" placeholder="e.g. BE/TE students from CS/IT branch"></textarea></div>
+          <div class="col-12"><label class="form-label-m">Description</label><textarea id="iDesc" class="form-control-m" rows="3" placeholder="Role details, responsibilities, requirements..."></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ims btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ims btn-teal" onclick="saveInternship()"><i class="fa fa-save me-1"></i> Save Internship</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal fade" id="applyModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Apply for Internship</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="applyDetails" class="mb-3 p-3 rounded" style="background:var(--bg);"></div>
+        <input type="hidden" id="applyInternId">
+        <div style="background:#f0faf4;border:1px solid #b7e4c7;border-radius:8px;padding:0.75rem 1rem;font-size:0.82rem;color:#2d7a4f;">
+          <i class="fa fa-info-circle me-1"></i> Offer letter can be uploaded from <strong>My Applications</strong> once you receive it after selection.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ims btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ims btn-teal" onclick="submitApplication()"><i class="fa fa-paper-plane me-1"></i> Submit Application</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD OFFER LETTER MODAL -->
+<div class="modal fade" id="offerLetterModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Upload Offer Letter</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="offerAppId">
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Upload your offer letter received from the company after selection.</p>
+        <label class="form-label-m">Select File</label>
+        <input type="file" id="offerLetterFile" class="form-control-m" accept=".pdf,.jpg,.jpeg,.png">
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.4rem;">PDF, JPG, PNG — max 5MB</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ims btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ims btn-teal" onclick="uploadOfferLetter()"><i class="fa fa-upload me-1"></i> Upload</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS UPDATE MODAL -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Update Application Status</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="statusAppId">
+        <label class="form-label-m">Application Status</label>
+        <select id="newStatus" class="form-select-m mb-3" onchange="toggleDateFields()">
+          <option value="applied">Applied</option>
+          <option value="selected">Selected</option>
+          <option value="rejected">Rejected</option>
+          <option value="completed">Completed</option>
+          <option value="not_completed">Not Completed</option>
+        </select>
+        <div id="dateFields" style="display:none;">
+          <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:0.82rem;color:#0f766e;">
+            <i class="fa fa-envelope me-1"></i> An offer letter PDF will be <strong>auto-generated and emailed</strong> to the student.
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label-m">Start Date</label>
+              <input type="date" id="startDate" class="form-control-m">
+            </div>
+            <div class="col-6">
+              <label class="form-label-m">End Date</label>
+              <input type="date" id="endDate" class="form-control-m">
+            </div>
+          </div>
+        </div>
+        <label class="form-label-m">Remarks (optional)</label>
+        <textarea id="statusRemarks" class="form-control-m" rows="2" placeholder="Add a note..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ims btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ims btn-teal" onclick="saveStatus()"><i class="fa fa-save me-1"></i> Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FACULTY MODAL -->
+<div class="modal fade" id="addFacultyModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Faculty</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:0.75rem 1rem;font-size:0.82rem;color:#0f766e;margin-bottom:1rem;">
+          <i class="fa fa-info-circle me-1"></i> A temporary password will be set. Faculty should change it after first login.
+        </div>
+        <div class="row g-2">
+          <div class="col-12">
+            <label class="form-label-m">Full Name *</label>
+            <input type="text" id="fName" class="form-control-m" placeholder="e.g. Mrs. Vandana Rupnar">
+          </div>
+          <div class="col-12">
+            <label class="form-label-m">Email Address *</label>
+            <input type="email" id="fEmail" class="form-control-m" placeholder="e.g. vandana.rupnar@mmcoe.edu.in">
+          </div>
+          <div class="col-6">
+            <label class="form-label-m">Department</label>
+            <input type="text" id="fDept" class="form-control-m" placeholder="e.g. Computer">
+          </div>
+          <div class="col-6">
+            <label class="form-label-m">Designation</label>
+            <input type="text" id="fDesig" class="form-control-m" placeholder="e.g. Assistant Professor">
+          </div>
+          <div class="col-6">
+            <label class="form-label-m">Phone</label>
+            <input type="text" id="fPhone" class="form-control-m" placeholder="Optional">
+          </div>
+          <div class="col-6">
+            <label class="form-label-m">Temporary Password *</label>
+            <input type="text" id="fPassword" class="form-control-m" placeholder="e.g. faculty@123">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ims btn-outline" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn-ims btn-teal" onclick="addFaculty()"><i class="fa fa-user-plus me-1"></i> Create Faculty Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const API = '/api';
+let token = localStorage.getItem('ims_token');
+let currentUser = JSON.parse(localStorage.getItem('ims_user') || 'null');
+let allInternships = [];
+let reportData = [];
+
+// AUTH CHECK
+if (!token || !currentUser) { window.location.href = '/'; }
+
+// SETUP
+function init() {
+  document.getElementById('userName').textContent = currentUser.name;
+  document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+  const rb = document.getElementById('userRoleBadge');
+  rb.textContent = currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1);
+  rb.className = `role-badge ${currentUser.role}`;
+  document.getElementById('topbarDate').textContent = new Date().toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  buildNav();
+  showPage('dashboard');
+  loadDashboard();
+}
+
+function buildNav() {
+  const role = currentUser.role;
+  const nav = document.getElementById('navSection');
+  let items = `<div class="nav-label">Main</div>
+    <a class="nav-item active" data-page="dashboard" onclick="navClick(this,'dashboard')"><i class="fa fa-gauge"></i> Dashboard</a>
+    <a class="nav-item" data-page="internships" onclick="navClick(this,'internships')"><i class="fa fa-briefcase"></i> Internships</a>`;
+  if (role === 'student') {
+    items += `<a class="nav-item" data-page="my-applications" onclick="navClick(this,'my-applications')"><i class="fa fa-file-lines"></i> My Applications</a>`;
+  }
+  if (role === 'faculty') {
+    items += `<a class="nav-item" data-page="my-internships" onclick="navClick(this,'my-internships')"><i class="fa fa-list-check"></i> My Posted</a>
+    <div class="nav-label">Management</div>
+    <a class="nav-item" data-page="all-applications" onclick="navClick(this,'all-applications')"><i class="fa fa-inbox"></i> Applications</a>
+    <a class="nav-item" data-page="reports" onclick="navClick(this,'reports')"><i class="fa fa-chart-pie"></i> Reports</a>`;
+  }
+  if (role === 'admin') {
+    items += `<div class="nav-label">Management</div>
+    <a class="nav-item" data-page="all-applications" onclick="navClick(this,'all-applications')"><i class="fa fa-inbox"></i> All Applications</a>
+    <a class="nav-item" data-page="students" onclick="navClick(this,'students')"><i class="fa fa-users"></i> Students</a>
+    <a class="nav-item" data-page="faculty" onclick="navClick(this,'faculty')"><i class="fa fa-chalkboard-user"></i> Faculty</a>
+    <a class="nav-item" data-page="reports" onclick="navClick(this,'reports')"><i class="fa fa-chart-pie"></i> Reports</a>`;
+  }
+  items += `<div class="nav-label">Account</div>
+    <a class="nav-item" data-page="password" onclick="navClick(this,'password')"><i class="fa fa-key"></i> Change Password</a>`;
+  nav.innerHTML = items;
+
+  // Show add button for faculty/admin on internships page
+  if (role === 'faculty' || role === 'admin') {
+    document.getElementById('addInternBtn').style.display = 'inline-flex';
+  }
+}
+
+function navClick(el, page) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  showPage(page);
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + page);
+  if (pg) pg.classList.add('active');
+  const titles = { dashboard:'Dashboard', internships:'Internships', 'my-applications':'My Applications', 'my-internships':'My Posted Internships', 'all-applications':'All Applications', students:'Student Management', faculty:'Faculty Management', reports:'Reports', password:'Change Password' };
+  document.getElementById('pageTitle').textContent = titles[page] || page;
+  if (page === 'internships') loadInternships();
+  else if (page === 'my-applications') loadMyApplications();
+  else if (page === 'my-internships') loadMyInternships();
+  else if (page === 'all-applications') loadAllApplications();
+  else if (page === 'students') loadStudents();
+  else if (page === 'faculty') loadFaculty();
+  else if (page === 'reports') loadReportFilterOptions();
+}
+
+function refreshCurrentPage() {
+  const active = document.querySelector('.page.active');
+  if (active) {
+    const id = active.id.replace('page-', '');
+    showPage(id);
+    if (id === 'dashboard') loadDashboard();
+  }
+}
+
+// API HELPER — only logout on 401 (expired token), NOT 403 (access denied)
+async function apiFetch(url, opts = {}) {
+  const headers = { 'Authorization': `Bearer ${token}`, ...opts.headers };
+  if (!(opts.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+  const res = await fetch(API + url, { ...opts, headers });
+  if (res.status === 401) { logout(); return null; }
+  if (res.status === 403) { return { success: false, message: 'Access denied' }; }
+  const data = await res.json();
+  return data;
+}
+
+// DASHBOARD
+async function loadDashboard() {
+  const role = currentUser.role;
+  const qa = document.getElementById('quickActions');
+
+  // ── STUDENT dashboard ──────────────────────────────────────────
+  if (role === 'student') {
+    // Fetch student's own applications for stats
+    const myApps = await apiFetch('/applications/my');
+    const apps = (myApps && myApps.success) ? myApps.data : [];
+    const pending   = apps.filter(a => a.status === 'applied').length;
+    const selected  = apps.filter(a => a.status === 'selected').length;
+    const completed = apps.filter(a => a.status === 'completed').length;
+
+    document.getElementById('statsRow').innerHTML = `
+      <div class="col-6 col-md-3"><div class="stat-card teal"><div class="icon"><i class="fa fa-file-lines"></i></div><div class="num">${apps.length}</div><div class="lbl">My Applications</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card amber"><div class="icon"><i class="fa fa-clock"></i></div><div class="num">${pending}</div><div class="lbl">Pending</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card success"><div class="icon"><i class="fa fa-star"></i></div><div class="num">${selected}</div><div class="lbl">Selected</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-card danger"><div class="icon"><i class="fa fa-circle-check"></i></div><div class="num">${completed}</div><div class="lbl">Completed</div></div></div>`;
+
+    const tbody = document.getElementById('recentAppBody');
+    if (apps.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted">No applications yet. Browse internships to apply!</td></tr>';
+    } else {
+      tbody.innerHTML = apps.slice(0, 5).map(a => `
+        <tr><td><strong>${esc(a.company_name)}</strong></td><td>${esc(a.title)}</td><td><span class="badge-${a.mode}">${a.mode}</span></td>
+        <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+        <td style="color:var(--muted)">${new Date(a.applied_at).toLocaleDateString('en-IN')}</td></tr>`).join('');
+    }
+
+    qa.innerHTML = `
+      <button class="btn-ims btn-teal" onclick="navClick(document.querySelector('[data-page=internships]'),'internships')"><i class="fa fa-search me-2"></i>Browse Internships</button>
+      <button class="btn-ims btn-outline" onclick="navClick(document.querySelector('[data-page=my-applications]'),'my-applications')"><i class="fa fa-list me-2"></i>My Applications</button>`;
+    return;
+  }
+
+  // ── FACULTY / ADMIN dashboard ──────────────────────────────────
+  const data = await apiFetch('/admin/dashboard');
+  if (!data || !data.success) return;
+  const d = data.data;
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="col-6 col-md-3"><div class="stat-card teal"><div class="icon"><i class="fa fa-users"></i></div><div class="num">${d.totalStudents}</div><div class="lbl">Students</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card amber"><div class="icon"><i class="fa fa-briefcase"></i></div><div class="num">${d.totalInternships}</div><div class="lbl">Active Internships</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card success"><div class="icon"><i class="fa fa-file-lines"></i></div><div class="num">${d.totalApplications}</div><div class="lbl">Total Applications</div></div></div>
+    <div class="col-6 col-md-3"><div class="stat-card danger"><div class="icon"><i class="fa fa-check-circle"></i></div><div class="num">${d.completedInternships}</div><div class="lbl">Completed</div></div></div>`;
+
+  const tbody = document.getElementById('recentAppBody');
+  if (!d.recentApplications || d.recentApplications.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted">No recent applications</td></tr>';
+  } else {
+    tbody.innerHTML = d.recentApplications.map(a => `
+      <tr><td><strong>${esc(a.student_name)}</strong></td><td>${esc(a.company_name)}</td><td>${esc(a.title)}</td>
+      <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+      <td style="color:var(--muted)">${new Date(a.applied_at).toLocaleDateString('en-IN')}</td></tr>`).join('');
+  }
+
+  if (role === 'faculty') {
+    qa.innerHTML = `
+      <button class="btn-ims btn-teal" onclick="openAddInternship()"><i class="fa fa-plus me-2"></i>Post Internship</button>
+      <button class="btn-ims btn-outline" onclick="navClick(document.querySelector('[data-page=all-applications]'),'all-applications')"><i class="fa fa-inbox me-2"></i>Review Applications</button>
+      <button class="btn-ims btn-outline" onclick="navClick(document.querySelector('[data-page=reports]'),'reports')"><i class="fa fa-chart-bar me-2"></i>Generate Report</button>`;
+  } else {
+    qa.innerHTML = `
+      <button class="btn-ims btn-teal" onclick="navClick(document.querySelector('[data-page=students]'),'students')"><i class="fa fa-users me-2"></i>Manage Students</button>
+      <button class="btn-ims btn-outline" onclick="navClick(document.querySelector('[data-page=reports]'),'reports')"><i class="fa fa-chart-bar me-2"></i>Generate Report</button>`;
+  }
+}
+
+// INTERNSHIPS
+async function loadInternships() {
+  document.getElementById('internGrid').innerHTML = '<div class="col-12 text-center py-4"><div class="spinner-border spinner-border-sm text-secondary" role="status"></div></div>';
+  const params = new URLSearchParams();
+  const paid = document.getElementById('fPaid').value;
+  const mode = document.getElementById('fMode').value;
+  if (paid) params.append('paid_status', paid);
+  if (mode) params.append('mode', mode);
+  const data = await apiFetch('/internships?' + params);
+  if (!data || !data.success) return;
+  allInternships = data.data;
+  renderInternships(allInternships);
+}
+
+function renderInternships(internships) {
+  const grid = document.getElementById('internGrid');
+  if (internships.length === 0) {
+    grid.innerHTML = '<div class="empty-state col-span-3"><i class="fa fa-briefcase"></i><p>No internships found.</p></div>';
+    return;
+  }
+  grid.innerHTML = internships.map(i => `
+    <div class="intern-card" onclick="viewInternship(${i.internship_id})">
+      <div class="company-logo">${i.company_name.charAt(0)}</div>
+      <div class="intern-title">${esc(i.title)}</div>
+      <div class="intern-company"><i class="fa fa-building" style="margin-right:0.3rem;opacity:0.5"></i>${esc(i.company_name)}</div>
+      <div class="intern-tags">
+        <span class="badge-${i.paid_status}">${i.paid_status}</span>
+        <span class="badge-${i.mode}">${i.mode}</span>
+        ${i.duration ? `<span style="background:#f0f4f8;color:var(--slate);border-radius:100px;padding:0.2rem 0.6rem;font-size:0.72rem;font-weight:600"><i class="fa fa-clock" style="margin-right:0.3rem"></i>${esc(i.duration)}</span>` : ''}
+      </div>
+      <div class="intern-footer">
+        <div class="intern-faculty"><i class="fa fa-user" style="margin-right:0.3rem;opacity:0.5"></i>${esc(i.faculty_name)}</div>
+        <div class="applications-count"><i class="fa fa-users"></i>${i.application_count} applied</div>
+      </div>
+    </div>`).join('');
+}
+
+function filterInternships() {
+  const q = document.getElementById('internSearch').value.toLowerCase();
+  const paid = document.getElementById('fPaid').value;
+  const mode = document.getElementById('fMode').value;
+  let filtered = allInternships.filter(i => {
+    const matchQ = !q || i.title.toLowerCase().includes(q) || i.company_name.toLowerCase().includes(q);
+    const matchPaid = !paid || i.paid_status === paid;
+    const matchMode = !mode || i.mode === mode;
+    return matchQ && matchPaid && matchMode;
+  });
+  renderInternships(filtered);
+}
+
+function resetFilters() {
+  document.getElementById('internSearch').value = '';
+  document.getElementById('fPaid').value = '';
+  document.getElementById('fMode').value = '';
+  renderInternships(allInternships);
+}
+
+let selectedInternship = null;
+function viewInternship(id) {
+  selectedInternship = allInternships.find(i => i.internship_id === id);
+  if (!selectedInternship) return;
+  const i = selectedInternship;
+  const deadline = i.deadline ? new Date(i.deadline).toLocaleDateString('en-IN') : 'Open';
+  document.getElementById('applyDetails').innerHTML = `
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.3rem">${esc(i.title)}</div>
+    <div style="color:var(--muted);font-size:0.82rem;margin-bottom:0.7rem">${esc(i.company_name)} • ${esc(i.faculty_name)}</div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.7rem">
+      <span class="badge-${i.paid_status}">${i.paid_status}</span>
+      <span class="badge-${i.mode}">${i.mode}</span>
+      ${i.duration ? `<span style="font-size:0.75rem;color:var(--muted)"><i class="fa fa-clock"></i> ${esc(i.duration)}</span>` : ''}
+      ${i.stipend ? `<span style="font-size:0.75rem;color:var(--success)"><i class="fa fa-indian-rupee-sign"></i> ${esc(i.stipend)}</span>` : ''}
+    </div>
+    ${i.eligibility ? `<div style="font-size:0.8rem;color:var(--slate)"><strong>Eligibility:</strong> ${esc(i.eligibility)}</div>` : ''}
+    ${i.description ? `<div style="font-size:0.8rem;color:var(--slate);margin-top:0.4rem">${esc(i.description)}</div>` : ''}
+    <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem"><i class="fa fa-calendar"></i> Deadline: ${deadline}</div>`;
+  document.getElementById('applyInternId').value = id;
+  if (currentUser.role === 'student') {
+    new bootstrap.Modal(document.getElementById('applyModal')).show();
+  } else {
+    toast('View internship: ' + i.title);
+  }
+}
+
+async function submitApplication() {
+  const internId = document.getElementById('applyInternId').value;
+  const res = await fetch(API + '/applications', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ internship_id: internId })
+  });
+  const data = await res.json();
+  bootstrap.Modal.getInstance(document.getElementById('applyModal')).hide();
+  if (data.success) toast('Application submitted! Upload offer letter after selection.', 'success');
+  else toast(data.message, 'error');
+}
+
+// MY APPLICATIONS
+async function loadMyApplications() {
+  const data = await apiFetch('/applications/my');
+  if (!data || !data.success) return;
+  const tbody = document.getElementById('myAppBody');
+  if (data.data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-state"><i class="fa fa-file-lines"></i><p>No applications yet. Browse internships to apply!</p></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.data.map(a => {
+    let offerCol = '';
+    if (a.offer_letter) {
+      offerCol = `<a href="/uploads/${a.offer_letter}" target="_blank" class="btn-ims btn-outline btn-sm-ims"><i class="fa fa-file"></i> View</a>`;
+    } else if (a.status === 'selected' || a.status === 'completed') {
+      offerCol = `<button class="btn-ims btn-teal btn-sm-ims" onclick="openOfferLetterModal(${a.application_id})"><i class="fa fa-upload me-1"></i>Upload</button>`;
+    } else {
+      offerCol = `<span style="color:var(--muted);font-size:0.78rem">After selection</span>`;
+    }
+    return `<tr>
+      <td><strong>${esc(a.company_name)}</strong></td>
+      <td>${esc(a.title)}</td>
+      <td><span class="badge-${a.mode}">${a.mode}</span></td>
+      <td><span class="badge-${a.paid_status}">${a.paid_status}</span></td>
+      <td><span class="status-badge status-${a.status}">${a.status.replace('_',' ')}</span></td>
+      <td style="color:var(--muted)">${new Date(a.applied_at).toLocaleDateString('en-IN')}</td>
+      <td>${offerCol}</td>
+    </tr>`;
+  }).join('');
+}
+
+function openOfferLetterModal(appId) {
+  document.getElementById('offerAppId').value = appId;
+  document.getElementById('offerLetterFile').value = '';
+  new bootstrap.Modal(document.getElementById('offerLetterModal')).show();
+}
+
+async function uploadOfferLetter() {
+  const appId = document.getElementById('offerAppId').value;
+  const file = document.getElementById('offerLetterFile').files[0];
+  if (!file) return toast('Please select a file', 'error');
+  const formData = new FormData();
+  formData.append('offer_letter', file);
+  formData.append('application_id', appId);
+  const res = await fetch(`${API}/applications/upload-offer`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${token}` },
+    body: formData
+  });
+  const data = await res.json();
+  bootstrap.Modal.getInstance(document.getElementById('offerLetterModal')).hide();
+  if (data.success) { toast('Offer letter uploaded!', 'success'); loadMyApplications(); }
+  else toast(data.message || 'Upload failed', 'error');
+}
+
+// ALL APPLICATIONS (faculty/admin)
+async function loadAllApplications() {
+  const params = new URLSearchParams();
+  const status = document.getElementById('aStatus')?.value;
+  const year = document.getElementById('aYear')?.value;
+  if (status) params.append('status', status);
+  if (year) params.append('year', year);
+  const data = await apiFetch('/applications?' + params);
+  if (!data || !data.success) return;
+  const tbody = document.getElementById('allAppBody');
+  if (data.data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No applications found</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.data.map(a => `
+    <tr>
+      <td><strong>${esc(a.student_name)}</strong></td>
+      <td style="color:var(--muted)">${esc(a.roll_number||'-')}</td>
+      <td><span style="background:var(--bg);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.75rem;font-weight:600">${a.student_year}</span></td>
+      <td>${esc(a.company_name)}</td>
+      <td>${esc(a.title)}</td>
+      <td><span class="status-badge status-${a.status}">${a.status.replace('_',' ')}</span></td>
+      <td>${a.offer_letter ? `<a href="/uploads/${a.offer_letter}" target="_blank" class="btn-ims btn-outline btn-sm-ims"><i class="fa fa-file-pdf"></i> View</a>` : '<span style="color:var(--muted);font-size:0.78rem">—</span>'}</td>
+      <td><button class="btn-ims btn-amber btn-sm-ims" onclick="openStatusModal(${a.application_id},'${a.status}')"><i class="fa fa-edit"></i> Status</button></td>
+    </tr>`).join('');
+}
+
+function toggleDateFields() {
+  const status = document.getElementById('newStatus').value;
+  document.getElementById('dateFields').style.display = status === 'selected' ? 'block' : 'none';
+}
+
+function openStatusModal(id, currentStatus) {
+  document.getElementById('statusAppId').value = id;
+  document.getElementById('newStatus').value = currentStatus;
+  document.getElementById('statusRemarks').value = '';
+  document.getElementById('startDate').value = '';
+  document.getElementById('endDate').value = '';
+  toggleDateFields();
+  new bootstrap.Modal(document.getElementById('statusModal')).show();
+}
+
+async function saveStatus() {
+  const id = document.getElementById('statusAppId').value;
+  const status = document.getElementById('newStatus').value;
+  const remarks = document.getElementById('statusRemarks').value;
+  const start_date = document.getElementById('startDate').value || null;
+  const end_date = document.getElementById('endDate').value || null;
+  if (status === 'selected' && (!start_date || !end_date)) {
+    return toast('Please enter start and end dates for the offer letter.', 'error');
+  }
+  const btn = document.querySelector('#statusModal .btn-teal');
+  const origText = btn.innerHTML;
+  if (status === 'selected') { btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i> Sending email...'; btn.disabled = true; }
+  const data = await apiFetch(`/applications/${id}/status`, { method:'PUT', body: JSON.stringify({ status, remarks, start_date, end_date }) });
+  btn.innerHTML = origText; btn.disabled = false;
+  bootstrap.Modal.getInstance(document.getElementById('statusModal')).hide();
+  if (data && data.success) {
+    toast(data.message || 'Status updated!', 'success');
+    loadAllApplications();
+  } else toast(data?.message || 'Error', 'error');
+}
+
+// MY INTERNSHIPS (faculty)
+async function loadMyInternships() {
+  const data = await apiFetch('/internships/my');
+  if (!data || !data.success) return;
+  const tbody = document.getElementById('myInternBody');
+  if (data.data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No internships posted yet</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.data.map(i => `
+    <tr>
+      <td><strong>${esc(i.company_name)}</strong></td>
+      <td>${esc(i.title)}</td>
+      <td><span class="badge-${i.paid_status}">${i.paid_status}</span></td>
+      <td><span class="badge-${i.mode}">${i.mode}</span></td>
+      <td style="color:var(--muted)">${esc(i.duration||'-')}</td>
+      <td><strong>${i.application_count}</strong></td>
+      <td><span class="status-badge ${i.is_active ? 'status-selected' : 'status-rejected'}">${i.is_active ? 'Active' : 'Closed'}</span></td>
+      <td style="display:flex;gap:0.4rem;flex-wrap:wrap">
+        <button class="btn-ims btn-outline btn-sm-ims" onclick="editInternship(${i.internship_id})"><i class="fa fa-edit"></i></button>
+        <button class="btn-ims btn-danger-ims btn-sm-ims" onclick="deleteInternship(${i.internship_id})"><i class="fa fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+// ADD/EDIT INTERNSHIP
+function openAddInternship() {
+  document.getElementById('internModalTitle').textContent = 'Post Internship';
+  document.getElementById('editInternId').value = '';
+  ['iCompany','iTitle','iEligibility','iDuration','iStipend','iLocation','iDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('iPaid').value = 'paid';
+  document.getElementById('iMode').value = 'online';
+  document.getElementById('iDeadline').value = '';
+  new bootstrap.Modal(document.getElementById('internshipModal')).show();
+}
+
+async function editInternship(id) {
+  const data = await apiFetch(`/internships/${id}`);
+  if (!data || !data.success) return;
+  const i = data.data;
+  document.getElementById('internModalTitle').textContent = 'Edit Internship';
+  document.getElementById('editInternId').value = id;
+  document.getElementById('iCompany').value = i.company_name || '';
+  document.getElementById('iTitle').value = i.title || '';
+  document.getElementById('iEligibility').value = i.eligibility || '';
+  document.getElementById('iDuration').value = i.duration || '';
+  document.getElementById('iStipend').value = i.stipend || '';
+  document.getElementById('iLocation').value = i.location || '';
+  document.getElementById('iDesc').value = i.description || '';
+  document.getElementById('iPaid').value = i.paid_status;
+  document.getElementById('iMode').value = i.mode;
+  document.getElementById('iDeadline').value = i.deadline ? i.deadline.split('T')[0] : '';
+  new bootstrap.Modal(document.getElementById('internshipModal')).show();
+}
+
+async function saveInternship() {
+  const editId = document.getElementById('editInternId').value;
+  const body = {
+    company_name: document.getElementById('iCompany').value,
+    title: document.getElementById('iTitle').value,
+    eligibility: document.getElementById('iEligibility').value,
+    duration: document.getElementById('iDuration').value,
+    paid_status: document.getElementById('iPaid').value,
+    mode: document.getElementById('iMode').value,
+    description: document.getElementById('iDesc').value,
+    stipend: document.getElementById('iStipend').value,
+    location: document.getElementById('iLocation').value,
+    deadline: document.getElementById('iDeadline').value,
+    is_active: 1
+  };
+  if (!body.company_name || !body.title) return toast('Company name and title are required.', 'error');
+  const url = editId ? `/internships/${editId}` : '/internships';
+  const method = editId ? 'PUT' : 'POST';
+  const data = await apiFetch(url, { method, body: JSON.stringify(body) });
+  bootstrap.Modal.getInstance(document.getElementById('internshipModal')).hide();
+  if (data && data.success) {
+    toast(editId ? 'Internship updated!' : 'Internship posted!', 'success');
+    loadMyInternships(); loadInternships();
+  } else toast(data?.message || 'Error saving', 'error');
+}
+
+async function deleteInternship(id) {
+  if (!confirm('Delete this internship?')) return;
+  const data = await apiFetch(`/internships/${id}`, { method:'DELETE' });
+  if (data && data.success) { toast('Deleted successfully', 'success'); loadMyInternships(); }
+  else toast('Error deleting', 'error');
+}
+
+// ADMIN - STUDENTS / FACULTY
+async function loadStudents() {
+  const data = await apiFetch('/admin/students');
+  if (!data || !data.success) return;
+  document.getElementById('studentsBody').innerHTML = data.data.map(s => `
+    <tr>
+      <td><strong>${esc(s.name)}</strong></td>
+      <td>${esc(s.email)}</td>
+      <td>${esc(s.roll_number||'-')}</td>
+      <td>${esc(s.branch||'-')}</td>
+      <td><span style="background:var(--bg);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.75rem;font-weight:600">${s.year}</span></td>
+      <td style="color:var(--muted)">${new Date(s.created_at).toLocaleDateString('en-IN')}</td>
+      <td><button class="btn-ims btn-danger-ims btn-sm-ims" onclick="deleteUser(${s.user_id})"><i class="fa fa-trash"></i></button></td>
+    </tr>`).join('') || '<tr><td colspan="7" class="text-center py-4 text-muted">No students registered</td></tr>';
+}
+
+async function loadFaculty() {
+  const data = await apiFetch('/admin/faculty');
+  if (!data || !data.success) return;
+  document.getElementById('facultyBody').innerHTML = data.data.map(f => `
+    <tr>
+      <td><strong>${esc(f.name)}</strong></td>
+      <td>${esc(f.email)}</td>
+      <td>${esc(f.department||'-')}</td>
+      <td>${esc(f.designation||'-')}</td>
+      <td style="color:var(--muted)">${new Date(f.created_at).toLocaleDateString('en-IN')}</td>
+      <td><button class="btn-ims btn-danger-ims btn-sm-ims" onclick="deleteUser(${f.user_id})"><i class="fa fa-trash"></i></button></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="text-center py-4 text-muted">No faculty registered</td></tr>';
+}
+
+function openAddFacultyModal() {
+  ['fName','fEmail','fDept','fDesig','fPhone','fPassword'].forEach(id => document.getElementById(id).value = '');
+  new bootstrap.Modal(document.getElementById('addFacultyModal')).show();
+}
+
+async function addFaculty() {
+  const name = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const password = document.getElementById('fPassword').value.trim();
+  const department = document.getElementById('fDept').value.trim();
+  const designation = document.getElementById('fDesig').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  if (!name || !email || !password) return toast('Name, email and password are required', 'error');
+  const data = await apiFetch('/admin/faculty', {
+    method: 'POST',
+    body: JSON.stringify({ name, email, password, department, designation, phone })
+  });
+  if (data && data.success) {
+    bootstrap.Modal.getInstance(document.getElementById('addFacultyModal')).hide();
+    toast('Faculty account created successfully!', 'success');
+    loadFaculty();
+  } else toast(data?.message || 'Error creating faculty', 'error');
+}
+
+async function deleteUser(id) {
+  if (!confirm('Delete this user? This cannot be undone.')) return;
+  const data = await apiFetch(`/admin/users/${id}`, { method:'DELETE' });
+  if (data && data.success) { toast('User deleted', 'success'); loadStudents(); loadFaculty(); }
+  else toast('Error deleting user', 'error');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  REPORTS & ANALYTICS MODULE
+// ══════════════════════════════════════════════════════════════
+
+let chartInstances = {};
+
+// Load filter options + auto-run report when reports page opens
+let rptFiltersLoaded = false;
+async function loadReportFilterOptions() {
+  const data = await apiFetch('/reports/filter-options');
+  if (!data || !data.success) return;
+
+  populateSelect('rptCompany',  data.companies || [], 'All Companies');
+  populateSelect('rptDomain',   data.domains   || [], 'All Domains');
+  populateSelect('rptDuration', data.durations || [], 'Any Duration');
+
+  // Hardcoded divisions
+  populateSelect('rptDivision', ['TE1','TE2','SY1','SY2','BE1','BE2'], 'All Divisions');
+
+  // Hardcoded classes
+  populateSelect('rptClass', ['SE','TE','BE'], 'All Classes');
+
+  // Year dropdown: always include 2025-2028
+  const yrEl = document.getElementById('rptYear');
+  yrEl.innerHTML = '<option value="">All Years</option>';
+  const dbYears = new Set((data.years || []).map(y => parseInt(y)));
+  [2025, 2026, 2027, 2028].forEach(y => dbYears.add(y));
+  Array.from(dbYears).sort((a,b) => a - b).forEach(yr => {
+    const opt = document.createElement('option');
+    opt.value = yr; opt.textContent = yr;
+    yrEl.appendChild(opt);
+  });
+
+  rptFiltersLoaded = true;
+  await runReport();
+}
+
+function populateSelect(id, values, placeholder) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<option value="">${placeholder}</option>`;
+  values.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v; opt.textContent = v;
+    el.appendChild(opt);
+  });
+}
+
+async function runReport() {
+  const params = new URLSearchParams();
+  const map = {
+    rptCompany:   'company',
+    rptDomain:    'domain',
+    rptDuration:  'duration',
+    rptStatus:    'status',
+    rptPaid:      'paid',
+    rptMode:      'mode',
+    rptYear:      'year',
+    rptDivision:  'division',
+    rptClass:     'class'
+  };
+  Object.entries(map).forEach(([elId, param]) => {
+    const val = document.getElementById(elId)?.value;
+    if (val) params.append(param, val);
+  });
+
+  document.getElementById('rpt-loading').style.display = 'block';
+  document.getElementById('rptStats').style.display = 'none';
+  document.getElementById('rpt-empty').style.display = 'none';
+  document.getElementById('rptApplyBtn').disabled = true;
+
+  const data = await apiFetch('/reports/internships?' + params.toString());
+
+  document.getElementById('rpt-loading').style.display = 'none';
+  document.getElementById('rptApplyBtn').disabled = false;
+
+  if (!data || !data.success) {
+    toast(data?.message || 'Failed to load report', 'error');
+    document.getElementById('rpt-empty').style.display = 'block';
+    return;
+  }
+
+  reportData = data.tableData || [];
+  const analytics = data.analytics || {};
+
+  if (reportData.length === 0) {
+    const emptyEl = document.getElementById('rpt-empty');
+    emptyEl.innerHTML = '<i class="fa fa-search"></i><p>No records match the selected filters.<br><small>Try adjusting your filters or click Reset.</small></p>';
+    emptyEl.style.display = 'block';
+    return;
+  }
+
+  document.getElementById('rpt-empty').style.display = 'none';
+  document.getElementById('rptStats').style.display = 'block';
+  document.getElementById('rptTableTitle').textContent = `Report Results (${data.total} records)`;
+
+  // ── Stat cards ──
+  const paidCount      = analytics.paidUnpaid?.Paid      || analytics.paidUnpaid?.paid      || 0;
+  const unpaidCount    = analytics.paidUnpaid?.Unpaid     || analytics.paidUnpaid?.unpaid     || 0;
+  const onlineCount    = analytics.modeDistribution?.Online  || analytics.modeDistribution?.online  || 0;
+  const completedCount = analytics.statusDistribution?.Completed || analytics.statusDistribution?.completed || 0;
+  const selectedCount  = analytics.statusDistribution?.Selected  || analytics.statusDistribution?.selected  || 0;
+  document.getElementById('rptStatGrid').innerHTML = `
+    <div class="rpt-stat"><div class="val" style="color:var(--teal)">${data.total}</div><div class="lbl">Total Records</div></div>
+    <div class="rpt-stat"><div class="val" style="color:#2d7a4f">${completedCount}</div><div class="lbl">Completed</div></div>
+    <div class="rpt-stat"><div class="val" style="color:#1a6b6b">${selectedCount}</div><div class="lbl">Selected</div></div>
+    <div class="rpt-stat"><div class="val" style="color:var(--amber)">${paidCount}</div><div class="lbl">Paid</div></div>
+    <div class="rpt-stat"><div class="val" style="color:#c0392b">${unpaidCount}</div><div class="lbl">Unpaid</div></div>
+    <div class="rpt-stat"><div class="val" style="color:var(--teal)">${onlineCount}</div><div class="lbl">Online</div></div>
+  `;
+
+  // ── Charts ──
+  renderModeChart(analytics.modeDistribution || {});
+  renderPaidChart(analytics.paidUnpaid || {});
+  renderYearChart(analytics.yearWise || {});
+  renderDurationChart(analytics.durationWise || {});
+
+  // ── Table ──
+  populateReportTable(reportData);
+}
+
+function destroyChart(id) {
+  if (chartInstances[id]) {
+    chartInstances[id].destroy();
+    delete chartInstances[id];
+  }
+}
+
+const CHART_COLORS = ['#1a6b6b','#e8a020','#2a8a8a','#3a4a5a','#d0eaea','#c47d0a','#0d4040','#8a9aaa'];
+
+function renderModeChart(dist) {
+  destroyChart('chartMode');
+  const labels = Object.keys(dist);
+  const values = Object.values(dist);
+  chartInstances['chartMode'] = new Chart(document.getElementById('chartMode'), {
+    type: 'pie',
+    data: {
+      labels,
+      datasets: [{ data: values, backgroundColor: CHART_COLORS, borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'DM Sans', size: 12 } } }
+      }
+    }
+  });
+}
+
+function renderPaidChart(dist) {
+  destroyChart('chartPaid');
+  const labels = Object.keys(dist);
+  const values = Object.values(dist);
+  chartInstances['chartPaid'] = new Chart(document.getElementById('chartPaid'), {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{ data: values, backgroundColor: ['#2d7a4f','#c0392b'], borderWidth: 2, borderColor: '#fff' }]
+    },
+    options: {
+      responsive: true,
+      cutout: '65%',
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'DM Sans', size: 12 } } }
+      }
+    }
+  });
+}
+
+function renderYearChart(dist) {
+  destroyChart('chartYear');
+  const labels = Object.keys(dist);
+  const values = Object.values(dist);
+  chartInstances['chartYear'] = new Chart(document.getElementById('chartYear'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Internships',
+        data: values,
+        backgroundColor: '#1a6b6b',
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { family: 'DM Sans' } } },
+        y: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'DM Sans' } } }
+      }
+    }
+  });
+}
+
+function renderDurationChart(dist) {
+  destroyChart('chartDuration');
+  const labels = Object.keys(dist);
+  const values = Object.values(dist);
+  chartInstances['chartDuration'] = new Chart(document.getElementById('chartDuration'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Internships',
+        data: values,
+        backgroundColor: '#e8a020',
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'DM Sans' } } },
+        y: { grid: { display: false }, ticks: { font: { family: 'DM Sans', size: 11 } } }
+      }
+    }
+  });
+}
+
+function populateReportTable(rows) {
+  const tbody = document.getElementById('rptBody');
+  tbody.innerHTML = rows.map((r, i) => {
+    const offerLink = r.offer_letter
+      ? `<a class="file-link" href="/uploads/${esc(r.offer_letter)}" target="_blank"><i class="fa fa-file-pdf"></i> View</a>`
+      : '<span style="color:var(--muted);font-size:0.75rem">—</span>';
+
+    return `<tr>
+      <td style="color:var(--muted)">${i + 1}</td>
+      <td>${esc(r.division)}</td>
+      <td><strong>${esc(r.student_name)}</strong></td>
+      <td><span style="background:var(--bg);border-radius:6px;padding:0.2rem 0.5rem;font-size:0.75rem;font-weight:600">${esc(r.class)}</span></td>
+      <td>${esc(r.faculty_mentor)}</td>
+      <td><strong>${esc(r.company_name)}</strong></td>
+      <td style="color:var(--muted)">${esc(r.company_mentor)}</td>
+      <td>${esc(r.domain)}</td>
+      <td style="color:var(--muted)">${r.start_date ? new Date(r.start_date).toLocaleDateString('en-IN') : '—'}</td>
+      <td style="color:var(--muted)">${r.end_date ? new Date(r.end_date).toLocaleDateString('en-IN') : '—'}</td>
+      <td>${esc(r.duration)}</td>
+      <td>${offerLink}</td>
+      <td><span class="badge-status badge-${r.mode}">${esc(r.mode)}</span></td>
+      <td><span class="badge-status badge-${r.paid_status}">${esc(r.paid_status)}</span></td>
+      <td><span class="badge-status badge-${r.status}">${esc(r.status || '').replace(/_/g,' ')}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function resetFilters() {
+  ['rptCompany','rptDomain','rptDuration','rptStatus','rptPaid','rptMode','rptYear','rptDivision','rptClass'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  reportData = [];
+  document.getElementById('rptStats').style.display = 'none';
+  document.getElementById('rpt-empty').style.display = 'none';
+  Object.keys(chartInstances).forEach(k => { chartInstances[k].destroy(); delete chartInstances[k]; });
+}
+
+// ── Export: CSV ──
+function exportReportCSV() {
+  if (!reportData.length) return toast('Run a report first', 'error');
+  const headers = ['#','Division','Student Name','Class','Faculty Mentor','Company','Company Mentor','Domain','Start Date','End Date','Duration','Mode','Paid Status','Status'];
+  const rows = reportData.map((r, i) => [
+    i+1, r.division, r.student_name, r.class, r.faculty_mentor,
+    r.company_name, r.company_mentor, r.domain,
+    r.start_date ? new Date(r.start_date).toLocaleDateString('en-IN') : '',
+    r.end_date   ? new Date(r.end_date).toLocaleDateString('en-IN')   : '',
+    r.duration, r.mode, r.paid_status, r.status
+  ]);
+  const csv = [headers, ...rows].map(row => row.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `internship_report_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  toast('CSV downloaded!', 'success');
+}
+
+// ── Export: Excel ──
+function exportReportExcel() {
+  if (!reportData.length) return toast('Run a report first', 'error');
+  try {
+    const headers = ['#','Division','Student Name','Class','Faculty Mentor','Company','Company Mentor','Domain','Start Date','End Date','Duration','Mode','Paid Status','Status'];
+    const rows = reportData.map((r, i) => [
+      i+1, r.division, r.student_name, r.class, r.faculty_mentor,
+      r.company_name, r.company_mentor, r.domain,
+      r.start_date ? new Date(r.start_date).toLocaleDateString('en-IN') : '',
+      r.end_date   ? new Date(r.end_date).toLocaleDateString('en-IN')   : '',
+      r.duration, r.mode, r.paid_status, r.status
+    ]);
+
+    const ws = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+    // Style header row width
+    ws['!cols'] = headers.map((h, i) => ({ wch: Math.max(h.length + 2, 14) }));
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Internship Report');
+    XLSX.writeFile(wb, `internship_report_${new Date().toISOString().split('T')[0]}.xlsx`);
+    toast('Excel downloaded!', 'success');
+  } catch(e) {
+    toast('Excel export failed: ' + e.message, 'error');
+  }
+}
+
+// ── Export: PDF ──
+async function exportReportPDF() {
+  if (!reportData.length) return toast('Run a report first', 'error');
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(26, 107, 107);
+    doc.text('InternHub – Internship Report', 14, 14);
+
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(100);
+    doc.text(`Generated: ${new Date().toLocaleString('en-IN')}   |   Total Records: ${reportData.length}`, 14, 20);
+
+    const head = [['#','Division','Student','Class','Faculty','Company','Domain','Duration','Mode','Paid','Status']];
+    const body = reportData.map((r, i) => [
+      i+1, r.division, r.student_name, r.class, r.faculty_mentor,
+      r.company_name, r.domain, r.duration, r.mode, r.paid_status, r.status?.replace(/_/g,' ')
+    ]);
+
+    doc.autoTable({
+      head, body,
+      startY: 24,
+      headStyles: { fillColor: [26, 107, 107], fontStyle: 'bold', fontSize: 8 },
+      bodyStyles: { fontSize: 7.5 },
+      alternateRowStyles: { fillColor: [240, 244, 248] },
+      margin: { left: 14, right: 14 },
+      styles: { cellPadding: 2, overflow: 'linebreak' },
+      columnStyles: { 0: { cellWidth: 8 } }
+    });
+
+    doc.save(`internship_report_${new Date().toISOString().split('T')[0]}.pdf`);
+    toast('PDF downloaded!', 'success');
+  } catch(e) {
+    console.error(e);
+    toast('PDF export failed: ' + e.message, 'error');
+  }
+}
+
+// ── Keep backward compat alias ──
+async function generateReport() { await runReport(); }
+function exportCSV() { exportReportCSV(); }
+
+// CHANGE PASSWORD
+async function changePassword() {
+  const cur = document.getElementById('curPass').value;
+  const nw = document.getElementById('newPass').value;
+  const con = document.getElementById('conPass').value;
+  if (!cur || !nw || !con) return toast('All fields required', 'error');
+  if (nw !== con) return toast('Passwords do not match', 'error');
+  if (nw.length < 6) return toast('Min 6 characters', 'error');
+  const data = await apiFetch('/auth/change-password', { method:'PUT', body: JSON.stringify({ current_password: cur, new_password: nw }) });
+  if (data && data.success) { toast('Password changed!', 'success'); document.getElementById('curPass').value = document.getElementById('newPass').value = document.getElementById('conPass').value = ''; }
+  else toast(data?.message || 'Error', 'error');
+}
+
+// UTILS
+function esc(str) { return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg, type = '') {
+  const el = document.createElement('div');
+  el.className = `toast-msg ${type}`;
+  el.innerHTML = `<i class="fa ${type==='success'?'fa-check-circle':type==='error'?'fa-exclamation-circle':'fa-info-circle'}"></i> ${msg}`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+function logout() { localStorage.removeItem('ims_token'); localStorage.removeItem('ims_user'); window.location.href = '/'; }
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+init();
+</script>
+</body>
+</html>

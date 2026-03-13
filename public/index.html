@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternHub – Internship Management System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --amber: #e8a020;
+    --amber-dark: #c47d0a;
+    --teal: #1a6b6b;
+    --teal-light: #d0eaea;
+    --slate: #3a4a5a;
+    --muted: #8a9aaa;
+    --card-bg: #ffffff;
+    --success: #2d7a4f;
+    --danger: #c0392b;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(26,107,107,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 80%, rgba(232,160,32,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .brand-mark {
+    position: fixed; top: 2rem; left: 2rem;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem;
+    color: var(--ink); letter-spacing: -0.03em; text-decoration: none;
+  }
+  .brand-mark span { color: var(--amber); }
+  .geometric-bg {
+    position: fixed; top: 0; right: 0; width: 40vw; height: 100vh;
+    background: linear-gradient(135deg, var(--teal) 0%, #0d4040 100%);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .geometric-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-text {
+    position: fixed; right: 0; top: 0; width: 40vw; height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 3rem 4rem 3rem 6rem; z-index: 1; color: white;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 100px;
+    padding: 0.35rem 1rem; font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500; margin-bottom: 1.5rem; width: fit-content;
+  }
+  .hero-text h1 { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+  .hero-text h1 em { font-style: normal; color: var(--amber); }
+  .hero-text p { font-size: 1rem; opacity: 0.75; line-height: 1.6; }
+  .stats-row { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--amber); }
+  .stat-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; }
+  
+  .auth-panel {
+    position: relative; z-index: 10;
+    width: 100%; max-width: 480px;
+    margin-right: 40vw;
+    padding: 1rem 2rem;
+  }
+  .auth-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .tab-switcher { display: flex; gap: 0.5rem; margin-bottom: 2rem; background: var(--cream); border-radius: 12px; padding: 4px; }
+  .tab-btn {
+    flex: 1; padding: 0.6rem; border: none; background: transparent;
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 0.9rem; color: var(--muted); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: white; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .form-label { font-size: 0.82rem; font-weight: 500; color: var(--slate); margin-bottom: 0.4rem; }
+  .form-control, .form-select {
+    border: 1.5px solid #e2e8f0; border-radius: 10px;
+    padding: 0.65rem 0.9rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--ink); background: #fafafa;
+    transition: all 0.2s;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: var(--teal); box-shadow: 0 0 0 3px rgba(26,107,107,0.08);
+    background: white;
+  }
+  .btn-primary-ims {
+    width: 100%; background: var(--teal); color: white;
+    border: none; border-radius: 10px; padding: 0.75rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .btn-primary-ims:hover { background: #145555; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,107,107,0.25); }
+  .btn-primary-ims:active { transform: translateY(0); }
+  .role-selector { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .role-card {
+    border: 2px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.5rem;
+    text-align: center; cursor: pointer; transition: all 0.2s;
+    background: #fafafa;
+  }
+  .role-card:hover { border-color: var(--teal); background: var(--teal-light); }
+  .role-card.selected { border-color: var(--teal); background: var(--teal-light); }
+  .role-card i { font-size: 1.3rem; display: block; margin-bottom: 0.3rem; color: var(--teal); }
+  .role-card span { font-size: 0.78rem; font-weight: 500; color: var(--slate); }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); margin-bottom: 0.3rem; }
+  .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .alert-ims { border-radius: 10px; font-size: 0.85rem; padding: 0.7rem 1rem; display: none; }
+  .input-icon-wrap { position: relative; }
+  .input-icon-wrap i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; }
+  .input-icon-wrap .form-control { padding-left: 2.4rem; }
+  #registerExtra { display: none; }
+  .divider { text-align: center; position: relative; margin: 1.2rem 0; }
+  .divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e2e8f0; }
+  .divider span { background: white; position: relative; padding: 0 0.8rem; font-size: 0.78rem; color: var(--muted); }
+  
+  @media (max-width: 1024px) {
+    .geometric-bg, .hero-text { display: none; }
+    .auth-panel { max-width: 480px; margin: 0 auto; }
+  }
+  @media (max-width: 576px) {
+    .auth-panel { padding: 1rem; }
+    .auth-card { padding: 1.5rem; border-radius: 16px; }
+  }
+</style>
+</head>
+<body class="login-body">
+
+<a href="/" class="brand-mark">Intern<span>Hub</span></a>
+
+<div class="geometric-bg"></div>
+<div class="hero-text">
+  <div class="hero-badge">Academic Year 2024–25</div>
+  <h1>Manage Internships <em>Smarter</em></h1>
+  <p>A unified platform for students, faculty, and admins to track, apply, and monitor internship progress effortlessly.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">User Roles</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">Opportunities</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Tracked</div></div>
+  </div>
+</div>
+
+<div class="auth-panel">
+  <div class="auth-card">
+    <div class="tab-switcher">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="alertBox" class="alert-ims alert alert-danger"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="section-title">Welcome back</div>
+      <div class="section-sub">Sign in to access your dashboard</div>
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <div class="input-icon-wrap">
+          <i class="fa fa-envelope"></i>
+          <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••">
+        </div>
+      </div>
+      <button class="btn-primary-ims" onclick="handleLogin()">
+        <i class="fa fa-arrow-right-to-bracket me-2"></i> Sign In
+      </button>
+      <div class="divider"><span>Demo credentials</span></div>
+      <div style="font-size:0.78rem; color:var(--muted); text-align:center;">
+        Admin: <strong>admin@ims.com</strong> / <strong>password</strong>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" style="display:none;">
+      <div class="section-title">Create account</div>
+      <div class="section-sub">Student registration only. Faculty accounts are created by admin.</div>
+      <input type="hidden" id="regRole" value="student">
+
+      <div class="row g-2 mb-2">
+        <div class="col-12">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Your full name">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="you@example.com">
+        </div>
+        <div class="col-6">
+          <label class="form-label">Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Min. 6 chars">
+        </div>
+        <div class="col-6">
+          <label class="form-label">Phone</label>
+          <input type="text" id="regPhone" class="form-control" placeholder="Optional">
+        </div>
+      </div>
+
+      <div id="studentFields">
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label">Roll Number</label>
+            <input type="text" id="regRoll" class="form-control" placeholder="e.g. TE2023001">
+          </div>
+          <div class="col-6">
+            <label class="form-label">Year</label>
+            <select id="regYear" class="form-select">
+              <option value="SE">SE (2nd Year)</option>
+              <option value="TE">TE (3rd Year)</option>
+              <option value="BE">BE (4th Year)</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Branch / Department</label>
+            <input type="text" id="regBranch" class="form-control" placeholder="e.g. Computer Engineering">
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary-ims mt-2" onclick="handleRegister()">
+        <i class="fa fa-user-plus me-2"></i> Create Account
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+let currentRole = 'student';
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  hideAlert();
+}
+
+function selectRole(role, el) {
+  currentRole = role;
+  document.getElementById('regRole').value = role;
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('studentFields').style.display = role === 'student' ? 'block' : 'none';
+  document.getElementById('facultyFields').style.display = role === 'faculty' ? 'block' : 'none';
+}
+
+function showAlert(msg, type='danger') {
+  const el = document.getElementById('alertBox');
+  el.className = `alert-ims alert alert-${type}`;
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideAlert() { document.getElementById('alertBox').style.display = 'none'; }
+
+async function handleLogin() {
+  hideAlert();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if (!email || !password) return showAlert('Please enter email and password.');
+  try {
+    const res = await fetch(`${API}/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email, password}) });
+    const data = await res.json();
+    if (!data.success) return showAlert(data.message);
+    localStorage.setItem('ims_token', data.token);
+    localStorage.setItem('ims_user', JSON.stringify(data.user));
+    window.location.href = '/dashboard.html';
+  } catch(e) { showAlert('Connection error. Is the server running?'); }
+}
+
+async function handleRegister() {
+  hideAlert();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const phone = document.getElementById('regPhone').value;
+  const role = document.getElementById('regRole').value;
+  if (!name || !email || !password) return showAlert('Name, email, and password are required.');
+  if (password.length < 6) return showAlert('Password must be at least 6 characters.');
+  const body = { name, email, password, role, phone };
+  if (role === 'student') {
+    body.roll_number = document.getElementById('regRoll').value;
+    body.year = document.getElementById('regYear').value;
+    body.branch = document.getElementById('regBranch').value;
+  } else {
+    body.department = document.getElementById('regDept').value;
+    body.designation = document.getElementById('regDesig').value;
+  }
+  try {
+    const res = await fetch(`${API}/auth/register`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!data.success) return showAlert(data.message);
+    showAlert('Registration successful! Please sign in.', 'success');
+    setTimeout(() => switchTab('login'), 1500);
+  } catch(e) { showAlert('Connection error.'); }
+}
+
+// Check if already logged in
+if (localStorage.getItem('ims_token')) window.location.href = '/dashboard.html';
+</script>
+</body>
+</html>

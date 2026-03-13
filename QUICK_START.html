@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InternHub – Quick Start Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; color: #0d0d0d; padding: 2rem 1rem; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  .header { background: #0d0d0d; color: white; border-radius: 16px; padding: 2rem; margin-bottom: 1.5rem; }
+  .header h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .header h1 span { color: #e8a020; }
+  .header p { opacity: 0.6; font-size: 0.95rem; }
+  .card { background: white; border-radius: 14px; border: 1px solid #e2e8f0; padding: 1.5rem; margin-bottom: 1rem; }
+  .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .step { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
+  .step:last-child { margin-bottom: 0; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: #1a6b6b; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .step-body h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .step-body p { font-size: 0.85rem; color: #5a6a7a; line-height: 1.5; }
+  code { background: #f0f4f8; border-radius: 5px; padding: 0.15rem 0.4rem; font-size: 0.82rem; font-family: 'Courier New', monospace; color: #1a6b6b; }
+  .code-block { background: #1a1a2e; color: #a8dadc; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.82rem; font-family: 'Courier New', monospace; margin-top: 0.6rem; line-height: 1.7; overflow-x: auto; }
+  .highlight { background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.3); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .highlight strong { color: #b85c00; }
+  .cred-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.5rem; }
+  .cred-table th { background: #f0f4f8; padding: 0.5rem 0.8rem; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8a9aaa; }
+  .cred-table td { padding: 0.6rem 0.8rem; border-top: 1px solid #f0f0f0; }
+  .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+  .badge-admin { background: rgba(192,57,43,0.1); color: #c0392b; }
+  .badge-faculty { background: rgba(232,160,32,0.1); color: #b85c00; }
+  .badge-student { background: rgba(26,107,107,0.1); color: #1a6b6b; }
+  .open-btn { display: inline-block; background: #1a6b6b; color: white; padding: 0.7rem 1.5rem; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 0.9rem; margin-top: 0.8rem; }
+  .open-btn:hover { background: #145555; }
+  .tag { background: #e8f4f0; color: #1a6b6b; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.75rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Intern<span>Hub</span> 🎓</h1>
+    <p>Internship Management System – Quick Start Guide</p>
+  </div>
+
+  <div class="highlight">
+    <strong>⚡ Prerequisites:</strong> Make sure you have <strong>Node.js</strong> (v16+) and <strong>MySQL</strong> (v8+) installed on your computer before starting.
+  </div>
+
+  <div class="card">
+    <h2>🗄️ Step 1 – Setup the Database</h2>
+    <div class="step">
+      <div class="num">A</div>
+      <div class="step-body">
+        <h3>Open MySQL Workbench</h3>
+        <p>Launch MySQL Workbench and connect to your local MySQL server.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">B</div>
+      <div class="step-body">
+        <h3>Run the Schema File</h3>
+        <p>Go to <strong>File → Open SQL Script</strong>, browse to the <code>config/schema.sql</code> file inside this folder, then click the ⚡ Execute button.</p>
+        <p style="margin-top:0.4rem">This creates the <code>internship_db</code> database with all tables automatically.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">C</div>
+      <div class="step-body">
+        <h3>OR use the Command Line</h3>
+        <div class="code-block">mysql -u root -p &lt; config/schema.sql</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚙️ Step 2 – Configure Database Password</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h3>Open the <code>.env</code> file</h3>
+        <p>Open the <code>.env</code> file in this folder with any text editor (Notepad, VS Code, etc.)</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h3>Set your MySQL password</h3>
+        <div class="code-block">DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=<span style="color:#e8a020">your_mysql_password_here</span>
+DB_NAME=internship_db
+PORT=3000</div>
+        <p style="margin-top:0.5rem">If your MySQL has no password, leave <code>DB_PASSWORD=</code> blank.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🚀 Step 3 – Start the Server</h2>
+    <div class="step">
+      <div class="num">1</div>
+      <div class="step-body">
+        <h3>Windows users – double-click</h3>
+        <p>Double-click <code>START_WINDOWS.bat</code> in this folder.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="step-body">
+        <h3>OR open terminal in this folder and run:</h3>
+        <div class="code-block">node server.js</div>
+        <p style="margin-top:0.5rem">You should see: <code style="color:#2d7a4f">IMS Server running on http://localhost:3000</code></p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="step-body">
+        <h3>Open in your browser</h3>
+        <a class="open-btn" href="http://localhost:3000" target="_blank">🌐 Open http://localhost:3000</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Default Login Credentials</h2>
+    <table class="cred-table">
+      <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-admin">Admin</span></td>
+          <td><code>admin@ims.com</code></td>
+          <td><code>password</code></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-faculty">Faculty</span></td>
+          <td>Register from the homepage</td>
+          <td>You set it</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-student">Student</span></td>
+          <td>Register from the homepage</td>
+          <td>You set it</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>📁 Project Structure</h2>
+    <div class="code-block">InternHub/
+├── server.js              ← Main server (run this)
+├── .env                   ← Your database config
+├── START_WINDOWS.bat      ← Windows quick-start
+├── config/
+│   ├── schema.sql         ← Run this in MySQL first
+│   └── db.js              ← Database connection
+├── controllers/           ← Business logic
+├── middleware/            ← JWT authentication
+├── routes/                ← API endpoints
+├── public/                ← Frontend (HTML/CSS/JS)
+│   ├── index.html         ← Login / Register page
+│   ├── dashboard.html     ← Main app dashboard
+│   ├── add-data.html      ← Guide to add your data
+│   └── css/style.css      ← All styles
+├── uploads/               ← Offer letters go here
+└── node_modules/          ← Dependencies (included)</div>
+  </div>
+
+  <div class="card">
+    <h2>❓ Troubleshooting</h2>
+    <div class="step">
+      <div class="num">!</div>
+      <div class="step-body">
+        <h3>"Cannot connect to database"</h3>
+        <p>Check your <code>.env</code> file — make sure <code>DB_PASSWORD</code> matches your MySQL root password.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">!</div>
+      <div class="step-body">
+        <h3>"Port 3000 already in use"</h3>
+        <p>Change <code>PORT=3001</code> in <code>.env</code>, then visit <code>http://localhost:3001</code>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">!</div>
+      <div class="step-body">
+        <h3>"node is not recognized"</h3>
+        <p>Download and install Node.js from <strong>nodejs.org</strong>, then restart your terminal.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
